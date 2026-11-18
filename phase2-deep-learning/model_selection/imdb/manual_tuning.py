@@ -1,0 +1,484 @@
+# 1.---------------- Import Libraries ----------------
+
+import copy
+import time
+import random
+import numpy as np
+import pandas as pd
+import torch
+import torch.nn as nn
+
+from torch.utils.data import Dataset, DataLoader
+from sklearn.model_selection import train_test_split
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+
+# 2.---------------- Set Random Seeds ----------------
+
+# Use fixed seeds to improve reproducibility.
+
+random.seed(42)
+np.random.seed(42)
+torch.manual_seed(42)
+
+if torch.cuda.is_available():
+    torch.cuda.manual_seed_all(42)
+
+
+# 3.---------------- Select Device ----------------
+
+device = torch.device(
+    "cuda" if torch.cuda.is_available() else "cpu"
+)
+
+print(f"Using device: {device}")
+
+
+# 4.---------------- Load Data ----------------
+
+data = pd.read_csv("IMDB Dataset.csv")
+
+# Positive = 1, Negative = 0.
+
+data["label"] = data["sentiment"].map({
+    "positive": 1,
+    "negative": 0
+})
+
+data = data.dropna(subset=["review", "label"])
+
+X = data["review"]
+y = data["label"].astype(int)
+
+print(f"Total samples: {len(data)}")
+
+
+# 5.---------------- Split Data ----------------
+
+# Split the dataset into 80% training and 20% temporary data.
+
+X_train, X_temp, y_train, y_temp = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+# Split the temporary data equally into validation and test sets.
+
+X_val, X_test, y_val, y_test = train_test_split(
+    X_temp,
+    y_temp,
+    test_size=0.5,
+    random_state=42,
+    stratify=y_temp
+)
+
+print(f"Training samples: {len(X_train)}")
+print(f"Validation samples: {len(X_val)}")
+print(f"Testing samples: {len(X_test)}")
+
+
+# 6.---------------- TF-IDF Vectorization ----------------
+
+# Fit TF-IDF only on training data to prevent data leakage.
+
+vectorizer = TfidfVectorizer(max_features=10000)
+
+X_train = vectorizer.fit_transform(X_train)
+X_val = vectorizer.transform(X_val)
+X_test = vectorizer.transform(X_test)
+
+
+# 7.---------------- Create Sparse Dataset ----------------
+
+class SparseTextDataset(Dataset):
+
+    def __init__(self, features, labels):
+
+        self.features = features
+
+        self.labels = np.asarray(
+            labels,
+            dtype=np.float32
+        )
+
+    def __len__(self):
+
+        return self.features.shape[0]
+
+    def __getitem__(self, idx):
+
+        # Convert only the requested review into a dense vector.
+
+        review = self.features[idx].toarray().ravel()
+        review = review.astype(np.float32)
+
+        label = self.labels[idx]
+
+        return (
+            torch.from_numpy(review),
+            torch.tensor(label, dtype=torch.float32)
+        )
+
+
+# Create separate datasets.
+
+train_dataset = SparseTextDataset(X_train, y_train)
+val_dataset = SparseTextDataset(X_val, y_val)
+test_dataset = SparseTextDataset(X_test, y_test)
+
+
+# 8.---------------- Create DataLoaders ----------------
+
+batch_size = 100
+
+train_loader = DataLoader(
+    train_dataset,
+    batch_size=batch_size,
+    shuffle=True
+)
+
+val_loader = DataLoader(
+    val_dataset,
+    batch_size=batch_size,
+    shuffle=False
+)
+
+test_loader = DataLoader(
+    test_dataset,
+    batch_size=batch_size,
+    shuffle=False
+)
+
+
+# 9.---------------- Define MLP Model ----------------
+
+class MLP(nn.Module):
+
+    def __init__(self, input_size):
+
+        super().__init__()
+
+        self.model = nn.Sequential(
+            nn.Linear(input_size, 128),
+            nn.ReLU(),
+
+            nn.Linear(128, 64),
+            nn.ReLU(),
+
+            nn.Linear(64, 1)
+        )
+
+        # He initialization for hidden layers followed by ReLU.
+        # Xavier initialization for the output layer.
+
+        for layer in self.model:
+
+            if isinstance(layer, nn.Linear):
+
+                if layer.out_features == 1:
+
+                    nn.init.xavier_uniform_(layer.weight)
+
+                else:
+
+                    nn.init.kaiming_normal_(
+                        layer.weight,
+                        nonlinearity="relu"
+                    )
+
+                nn.init.zeros_(layer.bias)
+
+    def forward(self, x):
+
+        return self.model(x)
+
+
+# 10.---------------- Define Training Function ----------------
+
+def train_one_epoch(model, loader, criterion, optimizer):
+
+    model.train()
+
+    total_loss = 0.0
+    correct_predictions = 0
+    total_samples = 0
+
+    for batch_X, batch_y in loader:
+
+        batch_X = batch_X.to(device)
+        batch_y = batch_y.to(device).unsqueeze(1)
+
+        outputs = model(batch_X)
+
+        loss = criterion(outputs, batch_y)
+
+        optimizer.zero_grad()
+
+        loss.backward()
+
+        optimizer.step()
+
+        actual_batch_size = batch_X.size(0)
+
+        total_loss += loss.item() * actual_batch_size
+
+        predictions = (outputs > 0).float()
+
+        correct_predictions += (
+            predictions == batch_y
+        ).sum().item()
+
+        total_samples += actual_batch_size
+
+    average_loss = total_loss / total_samples
+    accuracy = correct_predictions / total_samples
+
+    return average_loss, accuracy
+
+
+# 11.---------------- Define Evaluation Function ----------------
+
+def evaluate(model, loader, criterion):
+
+    model.eval()
+
+    total_loss = 0.0
+    correct_predictions = 0
+    total_samples = 0
+
+    with torch.no_grad():
+
+        for batch_X, batch_y in loader:
+
+            batch_X = batch_X.to(device)
+            batch_y = batch_y.to(device).unsqueeze(1)
+
+            outputs = model(batch_X)
+
+            loss = criterion(outputs, batch_y)
+
+            actual_batch_size = batch_X.size(0)
+
+            total_loss += loss.item() * actual_batch_size
+
+            predictions = (outputs > 0).float()
+
+            correct_predictions += (
+                predictions == batch_y
+            ).sum().item()
+
+            total_samples += actual_batch_size
+
+    average_loss = total_loss / total_samples
+    accuracy = correct_predictions / total_samples
+
+    return average_loss, accuracy
+
+
+# 12.---------------- Set Up Manual Search ----------------
+
+input_size = X_train.shape[1]
+
+criterion = nn.BCEWithLogitsLoss()
+
+learning_rates = [
+    1e-4,
+    1e-3,
+    1e-2,
+    1e-1,
+    1.0
+]
+
+# Use fewer epochs initially to make the search more manageable.
+# Increase to 100 if the runtime is acceptable.
+
+num_epochs = 10
+
+results = []
+
+best_overall_accuracy = -1.0
+best_overall_lr = None
+best_overall_state = None
+best_overall_epoch = 0
+
+start_time = time.time()
+
+
+# 13.---------------- Perform Manual Learning Rate Search ----------------
+
+for lr in learning_rates:
+
+    print(f"\nTesting Learning Rate: {lr}")
+
+    # Reset the seed so each experiment starts reproducibly.
+
+    torch.manual_seed(42)
+
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(42)
+
+    # Create a fresh model for this learning rate.
+
+    model = MLP(input_size).to(device)
+
+    optimizer = torch.optim.Adam(
+        model.parameters(),
+        lr=lr
+    )
+
+    best_val_accuracy = -1.0
+    best_val_loss = float("inf")
+    best_epoch = 0
+    best_state = None
+
+    for epoch in range(num_epochs):
+
+        train_loss, train_accuracy = train_one_epoch(
+            model,
+            train_loader,
+            criterion,
+            optimizer
+        )
+
+        val_loss, val_accuracy = evaluate(
+            model,
+            val_loader,
+            criterion
+        )
+
+        print(
+            f"Epoch {epoch + 1}/{num_epochs} | "
+            f"Train Loss: {train_loss:.4f} | "
+            f"Train Accuracy: {train_accuracy:.4f} | "
+            f"Val Loss: {val_loss:.4f} | "
+            f"Val Accuracy: {val_accuracy:.4f}"
+        )
+
+        # Keep the model with the highest validation accuracy.
+
+        if val_accuracy > best_val_accuracy:
+
+            best_val_accuracy = val_accuracy
+            best_val_loss = val_loss
+            best_epoch = epoch + 1
+
+            best_state = copy.deepcopy(
+                model.state_dict()
+            )
+
+    # Store the best checkpoint for this learning rate.
+
+    results.append({
+        "learning_rate": lr,
+        "best_epoch": best_epoch,
+        "best_val_accuracy": best_val_accuracy,
+        "best_val_loss": best_val_loss,
+        "model_state": best_state
+    })
+
+    print(
+        f"Best result for LR={lr}: "
+        f"Validation Accuracy={best_val_accuracy:.4f}, "
+        f"Epoch={best_epoch}"
+    )
+
+    # Compare the best result of this experiment with previous ones.
+
+    if best_val_accuracy > best_overall_accuracy:
+
+        best_overall_accuracy = best_val_accuracy
+        best_overall_lr = lr
+        best_overall_epoch = best_epoch
+
+        best_overall_state = copy.deepcopy(
+            best_state
+        )
+
+
+# 14.---------------- Compare Results ----------------
+
+print("\n===== Manual Search Results =====")
+
+for result in results:
+
+    print(
+        f"LR: {result['learning_rate']:<7} | "
+        f"Best Epoch: {result['best_epoch']:<3} | "
+        f"Validation Accuracy: "
+        f"{result['best_val_accuracy']:.4f} | "
+        f"Validation Loss: "
+        f"{result['best_val_loss']:.4f}"
+    )
+
+print("\nBest Learning Rate:", best_overall_lr)
+
+print(
+    "Best Validation Accuracy:",
+    round(best_overall_accuracy, 4)
+)
+
+print("Best Epoch:", best_overall_epoch)
+
+
+# 15.---------------- Evaluate Best Model on Test Data ----------------
+
+# The test set is used only after selecting the best learning rate.
+
+best_model = MLP(input_size).to(device)
+
+best_model.load_state_dict(best_overall_state)
+
+test_loss, test_accuracy = evaluate(
+    best_model,
+    test_loader,
+    criterion
+)
+
+print("\n===== Final Test Results =====")
+
+print(f"Test Loss: {test_loss:.4f}")
+print(f"Test Accuracy: {test_accuracy:.4f}")
+
+
+# 16.---------------- Save Best Model ----------------
+
+torch.save(
+    {
+        "model_state_dict": best_overall_state,
+        "input_size": input_size,
+        "best_learning_rate": best_overall_lr,
+        "best_epoch": best_overall_epoch,
+        "best_validation_accuracy": best_overall_accuracy,
+        "best_validation_loss": next(
+            result["best_val_loss"]
+            for result in results
+            if result["learning_rate"] == best_overall_lr
+        ),
+        "test_accuracy": test_accuracy
+    },
+    "imdb_manual_tuning_best.pth"
+)
+
+print("\nBest model saved to imdb_manual_tuning_best.pth")
+
+
+# 17.---------------- Save TF-IDF Vectorizer ----------------
+
+import joblib
+
+joblib.dump(
+    vectorizer,
+    "imdb_manual_tuning_vectorizer.pkl"
+)
+
+print("TF-IDF vectorizer saved successfully.")
+
+
+# 18.---------------- Training Time ----------------
+
+training_time = time.time() - start_time
+
+print(f"Total Search Time: {training_time:.2f} seconds")
