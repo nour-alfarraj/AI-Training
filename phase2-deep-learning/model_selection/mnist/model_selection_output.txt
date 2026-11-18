@@ -1,0 +1,113 @@
+Training dataset size: 55000
+Validation dataset size: 5000
+Test dataset size: 10000
+Device: cpu
+Epoch 1/100 | Train Loss: 0.3551 | Train Accuracy: 0.8993 | Validation Loss: 0.2248 | Validation Accuracy: 0.9330
+Epoch 2/100 | Train Loss: 0.1535 | Train Accuracy: 0.9540 | Validation Loss: 0.1567 | Validation Accuracy: 0.9572
+Epoch 3/100 | Train Loss: 0.1036 | Train Accuracy: 0.9691 | Validation Loss: 0.1438 | Validation Accuracy: 0.9564
+Epoch 4/100 | Train Loss: 0.0792 | Train Accuracy: 0.9757 | Validation Loss: 0.1093 | Validation Accuracy: 0.9678
+Epoch 5/100 | Train Loss: 0.0613 | Train Accuracy: 0.9815 | Validation Loss: 0.0939 | Validation Accuracy: 0.9710
+Epoch 6/100 | Train Loss: 0.0499 | Train Accuracy: 0.9841 | Validation Loss: 0.0933 | Validation Accuracy: 0.9712
+Epoch 7/100 | Train Loss: 0.0407 | Train Accuracy: 0.9873 | Validation Loss: 0.0959 | Validation Accuracy: 0.9718
+Epoch 8/100 | Train Loss: 0.0347 | Train Accuracy: 0.9891 | Validation Loss: 0.0951 | Validation Accuracy: 0.9726
+Epoch 9/100 | Train Loss: 0.0280 | Train Accuracy: 0.9907 | Validation Loss: 0.0884 | Validation Accuracy: 0.9742
+Epoch 10/100 | Train Loss: 0.0236 | Train Accuracy: 0.9924 | Validation Loss: 0.1048 | Validation Accuracy: 0.9710
+Epoch 11/100 | Train Loss: 0.0202 | Train Accuracy: 0.9933 | Validation Loss: 0.0967 | Validation Accuracy: 0.9746
+Epoch 12/100 | Train Loss: 0.0175 | Train Accuracy: 0.9940 | Validation Loss: 0.1199 | Validation Accuracy: 0.9690
+Epoch 13/100 | Train Loss: 0.0156 | Train Accuracy: 0.9945 | Validation Loss: 0.0938 | Validation Accuracy: 0.9760
+Epoch 14/100 | Train Loss: 0.0121 | Train Accuracy: 0.9961 | Validation Loss: 0.1004 | Validation Accuracy: 0.9756
+Epoch 15/100 | Train Loss: 0.0140 | Train Accuracy: 0.9954 | Validation Loss: 0.1008 | Validation Accuracy: 0.9752
+Epoch 16/100 | Train Loss: 0.0113 | Train Accuracy: 0.9961 | Validation Loss: 0.1128 | Validation Accuracy: 0.9744
+Epoch 17/100 | Train Loss: 0.0099 | Train Accuracy: 0.9963 | Validation Loss: 0.1190 | Validation Accuracy: 0.9734
+Epoch 18/100 | Train Loss: 0.0081 | Train Accuracy: 0.9973 | Validation Loss: 0.1117 | Validation Accuracy: 0.9758
+Epoch 19/100 | Train Loss: 0.0108 | Train Accuracy: 0.9964 | Validation Loss: 0.1311 | Validation Accuracy: 0.9726
+Epoch 20/100 | Train Loss: 0.0098 | Train Accuracy: 0.9969 | Validation Loss: 0.1341 | Validation Accuracy: 0.9718
+Epoch 21/100 | Train Loss: 0.0100 | Train Accuracy: 0.9969 | Validation Loss: 0.1313 | Validation Accuracy: 0.9724
+Epoch 22/100 | Train Loss: 0.0085 | Train Accuracy: 0.9971 | Validation Loss: 0.1148 | Validation Accuracy: 0.9754
+Epoch 23/100 | Train Loss: 0.0074 | Train Accuracy: 0.9975 | Validation Loss: 0.1371 | Validation Accuracy: 0.9708
+Epoch 24/100 | Train Loss: 0.0069 | Train Accuracy: 0.9976 | Validation Loss: 0.1343 | Validation Accuracy: 0.9752
+Epoch 25/100 | Train Loss: 0.0084 | Train Accuracy: 0.9973 | Validation Loss: 0.1294 | Validation Accuracy: 0.9750
+Epoch 26/100 | Train Loss: 0.0064 | Train Accuracy: 0.9981 | Validation Loss: 0.1390 | Validation Accuracy: 0.9734
+Epoch 27/100 | Train Loss: 0.0056 | Train Accuracy: 0.9981 | Validation Loss: 0.1051 | Validation Accuracy: 0.9804
+Epoch 28/100 | Train Loss: 0.0054 | Train Accuracy: 0.9981 | Validation Loss: 0.1302 | Validation Accuracy: 0.9756
+Epoch 29/100 | Train Loss: 0.0091 | Train Accuracy: 0.9970 | Validation Loss: 0.1243 | Validation Accuracy: 0.9756
+Epoch 30/100 | Train Loss: 0.0057 | Train Accuracy: 0.9980 | Validation Loss: 0.1409 | Validation Accuracy: 0.9768
+Epoch 31/100 | Train Loss: 0.0089 | Train Accuracy: 0.9969 | Validation Loss: 0.1244 | Validation Accuracy: 0.9758
+Epoch 32/100 | Train Loss: 0.0041 | Train Accuracy: 0.9985 | Validation Loss: 0.1471 | Validation Accuracy: 0.9746
+Epoch 33/100 | Train Loss: 0.0034 | Train Accuracy: 0.9990 | Validation Loss: 0.1486 | Validation Accuracy: 0.9786
+Epoch 34/100 | Train Loss: 0.0081 | Train Accuracy: 0.9973 | Validation Loss: 0.1342 | Validation Accuracy: 0.9784
+Epoch 35/100 | Train Loss: 0.0063 | Train Accuracy: 0.9980 | Validation Loss: 0.1424 | Validation Accuracy: 0.9768
+Epoch 36/100 | Train Loss: 0.0044 | Train Accuracy: 0.9984 | Validation Loss: 0.1830 | Validation Accuracy: 0.9704
+Epoch 37/100 | Train Loss: 0.0085 | Train Accuracy: 0.9976 | Validation Loss: 0.1534 | Validation Accuracy: 0.9738
+Epoch 38/100 | Train Loss: 0.0051 | Train Accuracy: 0.9984 | Validation Loss: 0.1716 | Validation Accuracy: 0.9742
+Epoch 39/100 | Train Loss: 0.0051 | Train Accuracy: 0.9982 | Validation Loss: 0.1555 | Validation Accuracy: 0.9756
+Epoch 40/100 | Train Loss: 0.0069 | Train Accuracy: 0.9978 | Validation Loss: 0.1489 | Validation Accuracy: 0.9760
+Epoch 41/100 | Train Loss: 0.0048 | Train Accuracy: 0.9985 | Validation Loss: 0.1810 | Validation Accuracy: 0.9754
+Epoch 42/100 | Train Loss: 0.0051 | Train Accuracy: 0.9985 | Validation Loss: 0.1661 | Validation Accuracy: 0.9764
+Epoch 43/100 | Train Loss: 0.0041 | Train Accuracy: 0.9987 | Validation Loss: 0.1478 | Validation Accuracy: 0.9788
+Epoch 44/100 | Train Loss: 0.0078 | Train Accuracy: 0.9977 | Validation Loss: 0.1636 | Validation Accuracy: 0.9768
+Epoch 45/100 | Train Loss: 0.0046 | Train Accuracy: 0.9986 | Validation Loss: 0.1574 | Validation Accuracy: 0.9774
+Epoch 46/100 | Train Loss: 0.0045 | Train Accuracy: 0.9986 | Validation Loss: 0.1817 | Validation Accuracy: 0.9738
+Epoch 47/100 | Train Loss: 0.0059 | Train Accuracy: 0.9983 | Validation Loss: 0.1381 | Validation Accuracy: 0.9780
+Epoch 48/100 | Train Loss: 0.0022 | Train Accuracy: 0.9994 | Validation Loss: 0.1454 | Validation Accuracy: 0.9794
+Epoch 49/100 | Train Loss: 0.0044 | Train Accuracy: 0.9987 | Validation Loss: 0.1780 | Validation Accuracy: 0.9760
+Epoch 50/100 | Train Loss: 0.0068 | Train Accuracy: 0.9980 | Validation Loss: 0.1915 | Validation Accuracy: 0.9736
+Epoch 51/100 | Train Loss: 0.0032 | Train Accuracy: 0.9990 | Validation Loss: 0.1756 | Validation Accuracy: 0.9750
+Epoch 52/100 | Train Loss: 0.0049 | Train Accuracy: 0.9984 | Validation Loss: 0.1851 | Validation Accuracy: 0.9760
+Epoch 53/100 | Train Loss: 0.0063 | Train Accuracy: 0.9978 | Validation Loss: 0.1572 | Validation Accuracy: 0.9788
+Epoch 54/100 | Train Loss: 0.0027 | Train Accuracy: 0.9991 | Validation Loss: 0.1636 | Validation Accuracy: 0.9768
+Epoch 55/100 | Train Loss: 0.0021 | Train Accuracy: 0.9996 | Validation Loss: 0.1934 | Validation Accuracy: 0.9744
+Epoch 56/100 | Train Loss: 0.0088 | Train Accuracy: 0.9974 | Validation Loss: 0.1767 | Validation Accuracy: 0.9762
+Epoch 57/100 | Train Loss: 0.0020 | Train Accuracy: 0.9993 | Validation Loss: 0.1681 | Validation Accuracy: 0.9762
+Epoch 58/100 | Train Loss: 0.0065 | Train Accuracy: 0.9984 | Validation Loss: 0.1829 | Validation Accuracy: 0.9750
+Epoch 59/100 | Train Loss: 0.0036 | Train Accuracy: 0.9989 | Validation Loss: 0.2219 | Validation Accuracy: 0.9700
+Epoch 60/100 | Train Loss: 0.0044 | Train Accuracy: 0.9987 | Validation Loss: 0.1713 | Validation Accuracy: 0.9756
+Epoch 61/100 | Train Loss: 0.0007 | Train Accuracy: 0.9998 | Validation Loss: 0.1717 | Validation Accuracy: 0.9784
+Epoch 62/100 | Train Loss: 0.0001 | Train Accuracy: 1.0000 | Validation Loss: 0.1611 | Validation Accuracy: 0.9790
+Epoch 63/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Validation Loss: 0.1604 | Validation Accuracy: 0.9792
+Epoch 64/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Validation Loss: 0.1608 | Validation Accuracy: 0.9790
+Epoch 65/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Validation Loss: 0.1614 | Validation Accuracy: 0.9786
+Epoch 66/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Validation Loss: 0.1616 | Validation Accuracy: 0.9784
+Epoch 67/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Validation Loss: 0.1626 | Validation Accuracy: 0.9786
+Epoch 68/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Validation Loss: 0.1639 | Validation Accuracy: 0.9784
+Epoch 69/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Validation Loss: 0.1651 | Validation Accuracy: 0.9786
+Epoch 70/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Validation Loss: 0.1670 | Validation Accuracy: 0.9786
+Epoch 71/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Validation Loss: 0.1679 | Validation Accuracy: 0.9792
+Epoch 72/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Validation Loss: 0.1688 | Validation Accuracy: 0.9788
+Epoch 73/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Validation Loss: 0.1721 | Validation Accuracy: 0.9796
+Epoch 74/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Validation Loss: 0.1742 | Validation Accuracy: 0.9796
+Epoch 75/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Validation Loss: 0.1761 | Validation Accuracy: 0.9794
+Epoch 76/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Validation Loss: 0.1794 | Validation Accuracy: 0.9794
+Epoch 77/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Validation Loss: 0.1822 | Validation Accuracy: 0.9792
+Epoch 78/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Validation Loss: 0.1863 | Validation Accuracy: 0.9798
+Epoch 79/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Validation Loss: 0.1864 | Validation Accuracy: 0.9796
+Epoch 80/100 | Train Loss: 0.0204 | Train Accuracy: 0.9956 | Validation Loss: 0.2164 | Validation Accuracy: 0.9746
+Epoch 81/100 | Train Loss: 0.0037 | Train Accuracy: 0.9988 | Validation Loss: 0.1729 | Validation Accuracy: 0.9798
+Epoch 82/100 | Train Loss: 0.0052 | Train Accuracy: 0.9987 | Validation Loss: 0.1946 | Validation Accuracy: 0.9772
+Epoch 83/100 | Train Loss: 0.0032 | Train Accuracy: 0.9992 | Validation Loss: 0.1889 | Validation Accuracy: 0.9800
+Epoch 84/100 | Train Loss: 0.0074 | Train Accuracy: 0.9979 | Validation Loss: 0.1822 | Validation Accuracy: 0.9774
+Epoch 85/100 | Train Loss: 0.0023 | Train Accuracy: 0.9992 | Validation Loss: 0.1771 | Validation Accuracy: 0.9792
+Epoch 86/100 | Train Loss: 0.0031 | Train Accuracy: 0.9992 | Validation Loss: 0.2265 | Validation Accuracy: 0.9752
+Epoch 87/100 | Train Loss: 0.0027 | Train Accuracy: 0.9991 | Validation Loss: 0.1815 | Validation Accuracy: 0.9786
+Epoch 88/100 | Train Loss: 0.0066 | Train Accuracy: 0.9985 | Validation Loss: 0.1780 | Validation Accuracy: 0.9786
+Epoch 89/100 | Train Loss: 0.0054 | Train Accuracy: 0.9985 | Validation Loss: 0.1880 | Validation Accuracy: 0.9796
+Epoch 90/100 | Train Loss: 0.0020 | Train Accuracy: 0.9994 | Validation Loss: 0.2221 | Validation Accuracy: 0.9772
+Epoch 91/100 | Train Loss: 0.0077 | Train Accuracy: 0.9980 | Validation Loss: 0.2036 | Validation Accuracy: 0.9766
+Epoch 92/100 | Train Loss: 0.0028 | Train Accuracy: 0.9990 | Validation Loss: 0.2040 | Validation Accuracy: 0.9774
+Epoch 93/100 | Train Loss: 0.0032 | Train Accuracy: 0.9990 | Validation Loss: 0.1975 | Validation Accuracy: 0.9772
+Epoch 94/100 | Train Loss: 0.0049 | Train Accuracy: 0.9987 | Validation Loss: 0.2285 | Validation Accuracy: 0.9764
+Epoch 95/100 | Train Loss: 0.0022 | Train Accuracy: 0.9993 | Validation Loss: 0.2011 | Validation Accuracy: 0.9780
+Epoch 96/100 | Train Loss: 0.0029 | Train Accuracy: 0.9991 | Validation Loss: 0.2070 | Validation Accuracy: 0.9784
+Epoch 97/100 | Train Loss: 0.0048 | Train Accuracy: 0.9987 | Validation Loss: 0.2422 | Validation Accuracy: 0.9772
+Epoch 98/100 | Train Loss: 0.0049 | Train Accuracy: 0.9987 | Validation Loss: 0.1859 | Validation Accuracy: 0.9806
+Epoch 99/100 | Train Loss: 0.0045 | Train Accuracy: 0.9988 | Validation Loss: 0.1870 | Validation Accuracy: 0.9778
+Epoch 100/100 | Train Loss: 0.0042 | Train Accuracy: 0.9989 | Validation Loss: 0.2011 | Validation Accuracy: 0.9754
+
+Best Epoch: 98
+Best Validation Accuracy: 0.9806
+Best Validation Loss: 0.1859
+
+===== Final Test Results =====
+Test Loss: 0.2263
+Test Accuracy: 0.9788
+Best model saved to model_selection_best.pth

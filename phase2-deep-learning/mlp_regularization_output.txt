@@ -1,0 +1,67 @@
+                                              review sentiment  label
+0  Forget what I said about Emeril. Rachael Ray i...  negative      0
+1  Former private eye-turned-security guard ditch...  negative      0
+2  Mann photographs the Alberta Rocky Mountains i...  negative      0
+3  Simply put: the movie is boring. Cliché upon c...  negative      0
+4  Now being a fan of sci fi, the trailer for thi...  positive      1
+Training samples: 35000
+Validation samples: 5000
+Testing samples: 10000
+
+========== Original MLP ==========
+Epoch 1/20 | Train Loss: 0.3064 | Validation Loss: 0.2605
+Epoch 2/20 | Train Loss: 0.1819 | Validation Loss: 0.2723
+Epoch 3/20 | Train Loss: 0.1312 | Validation Loss: 0.3141
+Epoch 4/20 | Train Loss: 0.0702 | Validation Loss: 0.3910
+Early stopping triggered.
+Best Validation Loss: 0.2605
+
+Original MLP
+Test Accuracy: 0.8958
+
+Classification Report:
+              precision    recall  f1-score   support
+
+    Negative       0.89      0.90      0.90      5000
+    Positive       0.90      0.89      0.90      5000
+
+    accuracy                           0.90     10000
+   macro avg       0.90      0.90      0.90     10000
+weighted avg       0.90      0.90      0.90     10000
+
+Confusion Matrix:
+[[4501  499]
+ [ 543 4457]]
+
+========== Regularized MLP ==========
+Epoch 1/20 | Train Loss: 0.3212 | Validation Loss: 0.2585
+Epoch 2/20 | Train Loss: 0.1933 | Validation Loss: 0.2667
+Epoch 3/20 | Train Loss: 0.1460 | Validation Loss: 0.2882
+Epoch 4/20 | Train Loss: 0.1032 | Validation Loss: 0.3270
+Early stopping triggered.
+Best Validation Loss: 0.2585
+
+Regularized MLP
+Test Accuracy: 0.8937
+
+Classification Report:
+              precision    recall  f1-score   support
+
+    Negative       0.89      0.89      0.89      5000
+    Positive       0.89      0.89      0.89      5000
+
+    accuracy                           0.89     10000
+   macro avg       0.89      0.89      0.89     10000
+weighted avg       0.89      0.89      0.89     10000
+
+Confusion Matrix:
+[[4467  533]
+ [ 530 4470]]
+
+========== Final Comparison ==========
+Original MLP Test Accuracy: 0.8958
+Regularized MLP Test Accuracy: 0.8937
+Accuracy Difference: -0.0021
+The original MLP achieved higher test accuracy.
+
+Regularized model saved successfully.

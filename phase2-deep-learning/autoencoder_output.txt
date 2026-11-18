@@ -1,0 +1,45 @@
+Device: cpu
+Training samples: 40000
+Validation samples: 5000
+Test samples: 5000
+Vocabulary size: 5000
+Co-occurrence matrix shape: (5000, 5000)
+Epoch 1/20 - Train Loss: 0.9286 - Validation Loss: 0.1495
+Epoch 2/20 - Train Loss: 0.5564 - Validation Loss: 0.1431
+Epoch 3/20 - Train Loss: 0.5428 - Validation Loss: 0.1469
+Epoch 4/20 - Train Loss: 0.5298 - Validation Loss: 0.1360
+Epoch 5/20 - Train Loss: 0.5207 - Validation Loss: 0.1405
+Epoch 6/20 - Train Loss: 0.5150 - Validation Loss: 0.1344
+Epoch 7/20 - Train Loss: 0.5167 - Validation Loss: 0.1338
+Epoch 8/20 - Train Loss: 0.4850 - Validation Loss: 0.1317
+Epoch 9/20 - Train Loss: 0.4855 - Validation Loss: 0.1303
+Epoch 10/20 - Train Loss: 0.4739 - Validation Loss: 0.1295
+Epoch 11/20 - Train Loss: 0.4538 - Validation Loss: 0.1329
+Epoch 12/20 - Train Loss: 0.4834 - Validation Loss: 0.1398
+Epoch 13/20 - Train Loss: 0.5052 - Validation Loss: 0.1412
+Epoch 14/20 - Train Loss: 0.4656 - Validation Loss: 0.1285
+Epoch 15/20 - Train Loss: 0.4357 - Validation Loss: 0.1267
+Epoch 16/20 - Train Loss: 0.4377 - Validation Loss: 0.1298
+Epoch 17/20 - Train Loss: 0.4442 - Validation Loss: 0.1409
+Epoch 18/20 - Train Loss: 0.4785 - Validation Loss: 0.1296
+Epoch 19/20 - Train Loss: 0.4528 - Validation Loss: 0.1393
+Epoch 20/20 - Train Loss: 0.4636 - Validation Loss: 0.1371
+Best validation loss: 0.12669812552928925
+Word embeddings shape: (5000, 64)
+Training review vectors: (40000, 64)
+Validation review vectors: (5000, 64)
+Test review vectors: (5000, 64)
+Validation Accuracy: 0.7756
+Test Accuracy: 0.7918
+
+Test Classification Report:
+              precision    recall  f1-score   support
+
+    Negative       0.80      0.77      0.79      2500
+    Positive       0.78      0.81      0.80      2500
+
+    accuracy                           0.79      5000
+   macro avg       0.79      0.79      0.79      5000
+weighted avg       0.79      0.79      0.79      5000
+
+Models saved successfully.

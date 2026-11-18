@@ -1,0 +1,63 @@
+Using device: cpu
+Epochs: 1
+Quick test mode: True
+
+Total samples: 50000
+
+Class distribution:
+sentiment
+negative    25000
+positive    25000
+Name: count, dtype: int64
+Dataset loading time: 1.31 seconds
+
+Dataset split:
+Training samples:   40000
+Validation samples: 5000
+Test samples:       5000
+
+Vocabulary size: 30000
+Vocabulary building time: 10.02 seconds
+
+Preparing training dataset...
+Preparing validation dataset...
+Preparing test dataset...
+
+Data preparation time: 16.15 seconds
+
+DataLoaders created successfully.
+
+Model created successfully.
+LSTMClassifier(
+  (embedding): Embedding(30000, 100, padding_idx=0)
+  (lstm): LSTM(100, 128, batch_first=True)
+  (dropout): Dropout(p=0.3, inplace=False)
+  (classifier): Linear(in_features=128, out_features=1, bias=True)
+)
+Epoch 01/1 | Train Loss: 0.5848 | Validation Loss: 0.5164 | Time: 2447.24 seconds
+
+Total training time: 2447.25 seconds
+Best validation loss: 0.5164
+
+Saved model to best_lstm_imdb.pt
+
+Test Results
+------------------------------
+Accuracy:  0.7596
+Precision: 0.7096
+Recall:    0.8788
+F1-score:  0.7852
+
+Classification Report:
+              precision    recall  f1-score   support
+
+    Negative       0.84      0.64      0.73      2500
+    Positive       0.71      0.88      0.79      2500
+
+    accuracy                           0.76      5000
+   macro avg       0.78      0.76      0.76      5000
+weighted avg       0.78      0.76      0.76      5000
+
+Confusion Matrix (rows=true, columns=predicted):
+[[1601  899]
+ [ 303 2197]]

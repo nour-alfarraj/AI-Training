@@ -1,0 +1,42 @@
+                                              review sentiment  label
+0  Forget what I said about Emeril. Rachael Ray i...  negative      0
+1  Former private eye-turned-security guard ditch...  negative      0
+2  Mann photographs the Alberta Rocky Mountains i...  negative      0
+3  Simply put: the movie is boring. Cliché upon c...  negative      0
+4  Now being a fan of sci fi, the trailer for thi...  positive      1
+Training samples: 40000
+Validation samples: 5000
+Testing samples: 5000
+Training tensor shape: torch.Size([40000, 10000])
+Training tensor memory: 1.49 GB
+MLP(
+  (model): Sequential(
+    (0): Linear(in_features=10000, out_features=128, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=128, out_features=64, bias=True)
+    (3): ReLU()
+    (4): Linear(in_features=64, out_features=1, bias=True)
+  )
+)
+Epoch 1/20, Train Loss: 0.3148, Validation Loss: 0.2579, Validation Accuracy: 0.8944
+Epoch 2/20, Train Loss: 0.1890, Validation Loss: 0.2798, Validation Accuracy: 0.8860
+Epoch 3/20, Train Loss: 0.1499, Validation Loss: 0.3051, Validation Accuracy: 0.8834
+Epoch 4/20, Train Loss: 0.0998, Validation Loss: 0.3491, Validation Accuracy: 0.8766
+Early stopping triggered at epoch 4.
+
+Best Epoch: 1
+Best Validation Loss: 0.2579
+Training Time: 34.67 seconds
+Test Accuracy: 0.8988
+              precision    recall  f1-score   support
+
+    Negative       0.90      0.90      0.90      2500
+    Positive       0.90      0.90      0.90      2500
+
+    accuracy                           0.90      5000
+   macro avg       0.90      0.90      0.90      5000
+weighted avg       0.90      0.90      0.90      5000
+
+Confusion Matrix:
+[[2241  259]
+ [ 247 2253]]

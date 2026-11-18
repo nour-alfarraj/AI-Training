@@ -1,0 +1,46 @@
+Using device: cpu
+
+Dataset shape: (50000, 3)
+
+Sentiment distribution:
+sentiment
+negative    25000
+positive    25000
+Name: count, dtype: int64
+
+Training samples: 40000
+Validation samples: 5000
+Test samples: 5000
+
+Vocabulary size: 20000
+
+CNN model:
+CNNClassifier(
+  (embedding): Embedding(20000, 100, padding_idx=0)
+  (conv): Conv1d(100, 100, kernel_size=(3,), stride=(1,), padding=(1,))
+  (relu): ReLU()
+  (pool): AdaptiveMaxPool1d(output_size=1)
+  (dropout): Dropout(p=0.5, inplace=False)
+  (fc): Linear(in_features=100, out_features=1, bias=True)
+)
+Epoch [1/5] | Train Loss: 0.6164 | Val Loss: 0.4882 | Val Accuracy: 0.7822
+Epoch [2/5] | Train Loss: 0.4956 | Val Loss: 0.4149 | Val Accuracy: 0.8164
+Epoch [3/5] | Train Loss: 0.4236 | Val Loss: 0.3731 | Val Accuracy: 0.8316
+Epoch [4/5] | Train Loss: 0.3670 | Val Loss: 0.3480 | Val Accuracy: 0.8466
+Epoch [5/5] | Train Loss: 0.3193 | Val Loss: 0.3396 | Val Accuracy: 0.8478
+
+Test Loss: 0.3117
+Test Accuracy: 0.866
+
+Classification Report:
+              precision    recall  f1-score   support
+
+    Negative       0.88      0.85      0.86      2500
+    Positive       0.86      0.88      0.87      2500
+
+    accuracy                           0.87      5000
+   macro avg       0.87      0.87      0.87      5000
+weighted avg       0.87      0.87      0.87      5000
+
+
+Model saved to cnn_model.pth

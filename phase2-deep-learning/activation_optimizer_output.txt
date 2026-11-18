@@ -1,0 +1,248 @@
+Using device: cpu
+Epochs per experiment: 5
+Total samples: 50000
+
+Dataset split:
+Training samples: 40000
+Validation samples: 5000
+Testing samples: 5000
+
+TF-IDF shapes:
+Train: (40000, 10000)
+Validation: (5000, 10000)
+Test: (5000, 10000)
+
+============================================================
+Experiment: Activation: LeakyReLU
+Activation: LeakyReLU
+Optimizer: Adam
+============================================================
+Epoch [1/5] Train Loss: 0.3080 | Val Loss: 0.2535 | Val Accuracy: 0.8938
+Epoch [2/5] Train Loss: 0.1866 | Val Loss: 0.2748 | Val Accuracy: 0.8894
+Epoch [3/5] Train Loss: 0.1429 | Val Loss: 0.3093 | Val Accuracy: 0.8850
+Epoch [4/5] Train Loss: 0.0853 | Val Loss: 0.3739 | Val Accuracy: 0.8798
+Epoch [5/5] Train Loss: 0.0314 | Val Loss: 0.4891 | Val Accuracy: 0.8786
+
+Best epoch: 1
+Best validation accuracy: 0.8938
+Best validation loss: 0.2535
+Training time: 163.92 seconds
+
+============================================================
+Experiment: Activation: PReLU
+Activation: PReLU
+Optimizer: Adam
+============================================================
+Epoch [1/5] Train Loss: 0.3064 | Val Loss: 0.2739 | Val Accuracy: 0.8874
+Epoch [2/5] Train Loss: 0.1882 | Val Loss: 0.2745 | Val Accuracy: 0.8884
+Epoch [3/5] Train Loss: 0.1526 | Val Loss: 0.2972 | Val Accuracy: 0.8846
+Epoch [4/5] Train Loss: 0.1107 | Val Loss: 0.3521 | Val Accuracy: 0.8812
+Epoch [5/5] Train Loss: 0.0576 | Val Loss: 0.4553 | Val Accuracy: 0.8770
+
+Best epoch: 2
+Best validation accuracy: 0.8884
+Best validation loss: 0.2745
+Training time: 161.80 seconds
+
+============================================================
+Experiment: Activation: SELU
+Activation: SELU
+Optimizer: Adam
+============================================================
+Epoch [1/5] Train Loss: 0.2993 | Val Loss: 0.2633 | Val Accuracy: 0.8938
+Epoch [2/5] Train Loss: 0.1905 | Val Loss: 0.2777 | Val Accuracy: 0.8874
+Epoch [3/5] Train Loss: 0.1606 | Val Loss: 0.2939 | Val Accuracy: 0.8838
+Epoch [4/5] Train Loss: 0.1384 | Val Loss: 0.3246 | Val Accuracy: 0.8762
+Epoch [5/5] Train Loss: 0.1224 | Val Loss: 0.3733 | Val Accuracy: 0.8706
+
+Best epoch: 1
+Best validation accuracy: 0.8938
+Best validation loss: 0.2633
+Training time: 165.36 seconds
+
+============================================================
+Experiment: Activation: GELU
+Activation: GELU
+Optimizer: Adam
+============================================================
+Epoch [1/5] Train Loss: 0.3123 | Val Loss: 0.2573 | Val Accuracy: 0.8926
+Epoch [2/5] Train Loss: 0.1884 | Val Loss: 0.2771 | Val Accuracy: 0.8864
+Epoch [3/5] Train Loss: 0.1603 | Val Loss: 0.3072 | Val Accuracy: 0.8786
+Epoch [4/5] Train Loss: 0.1438 | Val Loss: 0.3204 | Val Accuracy: 0.8764
+Epoch [5/5] Train Loss: 0.1294 | Val Loss: 0.3554 | Val Accuracy: 0.8686
+
+Best epoch: 1
+Best validation accuracy: 0.8926
+Best validation loss: 0.2573
+Training time: 3798.09 seconds
+
+============================================================
+Experiment: Activation: Softplus
+Activation: Softplus
+Optimizer: Adam
+============================================================
+Epoch [1/5] Train Loss: 0.4204 | Val Loss: 0.2652 | Val Accuracy: 0.8894
+Epoch [2/5] Train Loss: 0.2071 | Val Loss: 0.2546 | Val Accuracy: 0.8978
+Epoch [3/5] Train Loss: 0.1703 | Val Loss: 0.2718 | Val Accuracy: 0.8932
+Epoch [4/5] Train Loss: 0.1492 | Val Loss: 0.3010 | Val Accuracy: 0.8894
+Epoch [5/5] Train Loss: 0.1366 | Val Loss: 0.3387 | Val Accuracy: 0.8818
+
+Best epoch: 2
+Best validation accuracy: 0.8978
+Best validation loss: 0.2546
+Training time: 82.49 seconds
+
+============================================================
+Experiment: Activation: Swish
+Activation: Swish
+Optimizer: Adam
+============================================================
+Epoch [1/5] Train Loss: 0.3162 | Val Loss: 0.2587 | Val Accuracy: 0.8938
+Epoch [2/5] Train Loss: 0.1895 | Val Loss: 0.2749 | Val Accuracy: 0.8888
+Epoch [3/5] Train Loss: 0.1612 | Val Loss: 0.3033 | Val Accuracy: 0.8804
+Epoch [4/5] Train Loss: 0.1443 | Val Loss: 0.3330 | Val Accuracy: 0.8712
+Epoch [5/5] Train Loss: 0.1313 | Val Loss: 0.3655 | Val Accuracy: 0.8748
+
+Best epoch: 1
+Best validation accuracy: 0.8938
+Best validation loss: 0.2587
+Training time: 78.12 seconds
+
+
+Activation Function Results:
+Activation  Best Epoch  Validation Accuracy  Validation Loss  Training Time (seconds)
+  Softplus           2               0.8978         0.254588                82.490079
+ LeakyReLU           1               0.8938         0.253517               163.919300
+     Swish           1               0.8938         0.258650                78.123331
+      SELU           1               0.8938         0.263271               165.357057
+      GELU           1               0.8926         0.257327              3798.088052
+     PReLU           2               0.8884         0.274473               161.799324
+
+Best activation: Softplus
+
+============================================================
+Experiment: Optimizer: SGD
+Activation: GELU
+Optimizer: SGD
+============================================================
+Epoch [1/5] Train Loss: 0.6934 | Val Loss: 0.6933 | Val Accuracy: 0.4810
+Epoch [2/5] Train Loss: 0.6933 | Val Loss: 0.6933 | Val Accuracy: 0.4846
+Epoch [3/5] Train Loss: 0.6933 | Val Loss: 0.6933 | Val Accuracy: 0.4870
+Epoch [4/5] Train Loss: 0.6933 | Val Loss: 0.6933 | Val Accuracy: 0.4942
+Epoch [5/5] Train Loss: 0.6933 | Val Loss: 0.6932 | Val Accuracy: 0.4972
+
+Best epoch: 5
+Best validation accuracy: 0.4972
+Best validation loss: 0.6932
+Training time: 68.00 seconds
+
+============================================================
+Experiment: Optimizer: SGD_Momentum
+Activation: GELU
+Optimizer: SGD_Momentum
+============================================================
+Epoch [1/5] Train Loss: 0.6933 | Val Loss: 0.6931 | Val Accuracy: 0.5096
+Epoch [2/5] Train Loss: 0.6930 | Val Loss: 0.6929 | Val Accuracy: 0.5250
+Epoch [3/5] Train Loss: 0.6927 | Val Loss: 0.6926 | Val Accuracy: 0.5700
+Epoch [4/5] Train Loss: 0.6925 | Val Loss: 0.6923 | Val Accuracy: 0.5966
+Epoch [5/5] Train Loss: 0.6922 | Val Loss: 0.6921 | Val Accuracy: 0.6072
+
+Best epoch: 5
+Best validation accuracy: 0.6072
+Best validation loss: 0.6921
+Training time: 76.49 seconds
+
+============================================================
+Experiment: Optimizer: SGD_Nesterov
+Activation: GELU
+Optimizer: SGD_Nesterov
+============================================================
+Epoch [1/5] Train Loss: 0.6933 | Val Loss: 0.6931 | Val Accuracy: 0.4952
+Epoch [2/5] Train Loss: 0.6930 | Val Loss: 0.6929 | Val Accuracy: 0.5298
+Epoch [3/5] Train Loss: 0.6927 | Val Loss: 0.6926 | Val Accuracy: 0.5666
+Epoch [4/5] Train Loss: 0.6924 | Val Loss: 0.6923 | Val Accuracy: 0.5900
+Epoch [5/5] Train Loss: 0.6922 | Val Loss: 0.6921 | Val Accuracy: 0.6202
+
+Best epoch: 5
+Best validation accuracy: 0.6202
+Best validation loss: 0.6921
+Training time: 77.06 seconds
+
+============================================================
+Experiment: Optimizer: Adam
+Activation: GELU
+Optimizer: Adam
+============================================================
+Epoch [1/5] Train Loss: 0.3140 | Val Loss: 0.2611 | Val Accuracy: 0.8950
+Epoch [2/5] Train Loss: 0.1877 | Val Loss: 0.2732 | Val Accuracy: 0.8870
+Epoch [3/5] Train Loss: 0.1605 | Val Loss: 0.3106 | Val Accuracy: 0.8818
+Epoch [4/5] Train Loss: 0.1427 | Val Loss: 0.3324 | Val Accuracy: 0.8736
+Epoch [5/5] Train Loss: 0.1297 | Val Loss: 0.3513 | Val Accuracy: 0.8736
+
+Best epoch: 1
+Best validation accuracy: 0.8950
+Best validation loss: 0.2611
+Training time: 89.93 seconds
+
+============================================================
+Experiment: Optimizer: RMSProp
+Activation: GELU
+Optimizer: RMSProp
+============================================================
+Epoch [1/5] Train Loss: 0.2845 | Val Loss: 0.2568 | Val Accuracy: 0.8930
+Epoch [2/5] Train Loss: 0.1882 | Val Loss: 0.2683 | Val Accuracy: 0.8932
+Epoch [3/5] Train Loss: 0.1608 | Val Loss: 0.2850 | Val Accuracy: 0.8868
+Epoch [4/5] Train Loss: 0.1380 | Val Loss: 0.3360 | Val Accuracy: 0.8776
+Epoch [5/5] Train Loss: 0.1161 | Val Loss: 0.3848 | Val Accuracy: 0.8780
+
+Best epoch: 2
+Best validation accuracy: 0.8932
+Best validation loss: 0.2683
+Training time: 78.58 seconds
+
+============================================================
+Experiment: Optimizer: AMSGrad
+Activation: GELU
+Optimizer: AMSGrad
+============================================================
+Epoch [1/5] Train Loss: 0.3133 | Val Loss: 0.2571 | Val Accuracy: 0.8984
+Epoch [2/5] Train Loss: 0.1886 | Val Loss: 0.2773 | Val Accuracy: 0.8890
+Epoch [3/5] Train Loss: 0.1605 | Val Loss: 0.2964 | Val Accuracy: 0.8800
+Epoch [4/5] Train Loss: 0.1416 | Val Loss: 0.3430 | Val Accuracy: 0.8772
+Epoch [5/5] Train Loss: 0.1288 | Val Loss: 0.3658 | Val Accuracy: 0.8696
+
+Best epoch: 1
+Best validation accuracy: 0.8984
+Best validation loss: 0.2571
+Training time: 95.43 seconds
+
+
+Optimizer Results:
+   Optimizer  Best Epoch  Validation Accuracy  Validation Loss  Training Time (seconds)
+     AMSGrad           1               0.8984         0.257116                95.432825
+        Adam           1               0.8950         0.261126                89.929513
+     RMSProp           2               0.8932         0.268262                78.578686
+SGD_Nesterov           5               0.6202         0.692054                77.060282
+SGD_Momentum           5               0.6072         0.692056                76.486205
+         SGD           5               0.4972         0.693235                68.004061
+
+Best optimizer: AMSGrad
+
+Training final candidate configuration...
+Epoch [1/5] Val Loss: 0.2594 | Val Accuracy: 0.8902
+Epoch [2/5] Val Loss: 0.2644 | Val Accuracy: 0.8944
+Epoch [3/5] Val Loss: 0.2772 | Val Accuracy: 0.8920
+Epoch [4/5] Val Loss: 0.3037 | Val Accuracy: 0.8862
+Epoch [5/5] Val Loss: 0.3402 | Val Accuracy: 0.8806
+
+Best final epoch: 2
+Best final validation accuracy: 0.8944
+
+Final Test Results:
+Selected activation: Softplus
+Selected optimizer: AMSGrad
+Test Loss: 0.2499
+Test Accuracy: 0.8960
+
+Final model saved successfully.
+Results saved to activation_results.csv and optimizer_results.csv
