@@ -1,30 +1,9 @@
 """
-preprocessing.py -- التنظيف المشترك للأربع ملفات
-
-كل ملف بيعمل:  from preprocessing import preprocess
-عشان يكون التنظيف واحد بالضبط بكل الملفات.
-
-ليش هاد التنظيف بالذات؟
-ما اخترناه عشان "المعتاد". اختبرنا كل خطوة لحالها بـ preprocessing_experiment.py
-على الـ validation set، وخلّينا بس اللي أثبت إنه بيفيد مسألة الـ sentiment:
-
-  خطوة التنظيف            | القديم     | الجديد      | أثرها لما غيّرناها (macro F1)
-  ------------------------|------------|-------------|-------------------------------
-  lowercase               | ✓          | ✓           | الإلغاء ما فرق (+0.0003)
-  شيل HTML                | ✓          | ✓           | الإلغاء ما فرق (+0.0008)
-  شيل الروابط             | ✓          | ✓           | الإلغاء ما فرق (-0.0001)
-  علامات الترقيم          | بنشيلها    | tokens      | +0.0026  (مثلاً "?" أكتر بمرتين بالـ negative)
-  الأرقام                 | بنشيلها    | بنخليها     | +0.0036  (تقييمات زي 7/10 و 8/10)
-  الـ stopwords           | بنشيلها    | بنخليها     | +0.0052  (فيها no, wasn't, couldn't...)
-  stemming                | ✓          | ✗           | +0.0041
-  النفي (not_good)        | ✗          | ✓           | +0.0095  (أكبر تحسن لحاله)
-
-  النتيجة على الـ test (C=1):  0.8750 → 0.8923
-
-ملاحظة مهمة: الإبقاء على "not" لحاله ما حسّن (-0.0007)، بس دمجه مع
-الكلمة اللي بعده (not_good) حسّن كتير. هاد بيثبت فكرة الـ hypothesis space:
-Logistic Regression بوزن لكل كلمة ما بيقدر يمثّل إنه "not" بتقلب معنى
-الكلمة اللي بعدها، إلا إذا عطيناه feature جديدة بتمثّل الزوج مع بعض.
+preprocessing.py -- shared cleaning for the scripts in this folder.
+Each one does `from preprocessing import preprocess` so the cleaning
+is identical everywhere. See the week3 folder's NOTES.md for why this
+exact pipeline was chosen (each step was tested in isolation on the
+validation set; test accuracy went from 0.8750 to 0.8923).
 """
 
 import re

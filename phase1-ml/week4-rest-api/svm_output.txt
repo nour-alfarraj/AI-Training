@@ -1,0 +1,48 @@
+C:\Users\User\AppData\Local\Programs\Python\Python310\lib\site-packages\sklearn\svm\_base.py:1250: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+C:\Users\User\AppData\Local\Programs\Python\Python310\lib\site-packages\sklearn\svm\_base.py:1250: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+C:\Users\User\AppData\Local\Programs\Python\Python310\lib\site-packages\sklearn\svm\_base.py:1250: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+C:\Users\User\AppData\Local\Programs\Python\Python310\lib\site-packages\sklearn\svm\_base.py:1250: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+Training samples: 30000
+Validation samples: 10000
+Testing samples: 10000
+Vocabulary size: 33314
+
+Hard margin training time: 30.9s
+
+--- Hard Margin - Training ---
+Accuracy: 0.9999333333333333
+Positive - Precision: 1.0
+Positive - Recall: 0.9998666666666667
+Positive - F1: 0.9999333288885925
+Negative - Precision: 0.9998666844420744
+Negative - Recall: 1.0
+Negative - F1: 0.9999333377774814
+
+--- Hard Margin - Validation ---
+Accuracy: 0.8679
+Positive - Precision: 0.8656330749354005
+Positive - Recall: 0.871
+Positive - F1: 0.8683082444422291
+Negative - Precision: 0.870195210303884
+Negative - Recall: 0.8648
+Negative - F1: 0.8674892165713712
+C=0.001  Validation F1=0.8918
+C=0.01   Validation F1=0.8941
+C=0.1    Validation F1=0.8804
+C=1      Validation F1=0.8714
+C=10     Validation F1=0.8685
+
+Best C: 0.01 | Validation F1: 0.8941
+
+--- Soft Margin - Test (C=0.01) ---
+Accuracy: 0.8971
+Positive - Precision: 0.8920039486673248
+Positive - Recall: 0.9036
+Positive - F1: 0.8977645305514158
+Negative - Precision: 0.9023302938196556
+Negative - Recall: 0.8906
+Negative - F1: 0.8964267740312029

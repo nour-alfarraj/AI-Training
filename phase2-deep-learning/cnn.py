@@ -11,61 +11,9 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, classification_report
 
 
-# 1.---------------- CNN Theory ----------------
-
-"""
-Convolution:
-A kernel moves across the input and calculates values to detect patterns.
-In a 1D CNN for text, it detects patterns in neighboring word embeddings.
-
-Kernel size:
-The number of positions covered by the kernel at each step.
-
-Stride:
-The number of positions the kernel moves at each step.
-
-Padding:
-Extra values added around the input, often zeros, to control output size.
-
-Pooling:
-Reduces a feature map by summarizing values in a region.
-Max pooling selects the largest value.
-
-Receptive field:
-The part of the original input that can affect one feature map value.
-
-1D vs. 2D CNN:
-A 1D CNN moves along one dimension, commonly used for text and time series.
-A 2D CNN moves along two dimensions, commonly used for images.
-
-Dilated convolution:
-Adds spaces between kernel elements to cover a wider input region.
-Dilation rate 1 uses adjacent positions; rate 2 skips one position.
-
-Receptive field calculation:
-
-Conv 3x3, stride 1 -> Max Pool 2x2, stride 2
--> Conv 3x3, stride 1
-
-Initial receptive field (RF) = 1
-Initial jump = 1
-
-Layer 1:
-RF = 1 + (3 - 1) * 1 = 3
-Jump = 1
-
-Layer 2:
-RF = 3 + (2 - 1) * 1 = 4
-Jump = 1 * 2 = 2
-
-Layer 3:
-RF = 4 + (3 - 1) * 2 = 8
-
-Final receptive field = 8x8 pixels.
-
-Note: This calculation is for the theoretical 2D CNN example.
-The implemented model uses a 1D CNN for text.
-"""
+# 1D CNN for IMDB sentiment classification.
+# See NOTES.md for CNN theory (convolution, kernel/stride/padding,
+# pooling, receptive field, 1D vs 2D, dilation).
 
 
 # 2.---------------- Configuration ----------------
@@ -415,11 +363,3 @@ torch.save(
 )
 
 print("\nModel saved to cnn_model.pth")
-
-"""
-PyTorch Conv1d expects the input shape to be:
-(batch_size, channels, sequence_length)
-
-
-However, before transposing, our input shape is:
-(batch_size, sequence_length, embedding_dim)"""

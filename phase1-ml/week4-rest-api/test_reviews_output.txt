@@ -1,0 +1,20 @@
+Review: This movie was amazing and I really loved it!
+Status code: 200
+Prediction: {'prediction': 1, 'sentiment': 'positive'}
+--------------------------------------------------
+Review: This movie was terrible and I hated it.
+Status code: 200
+Prediction: {'prediction': 0, 'sentiment': 'negative'}
+--------------------------------------------------
+Review: The movie was okay, but nothing special.
+Status code: 200
+Prediction: {'prediction': 0, 'sentiment': 'negative'}
+--------------------------------------------------
+Review: I really enjoyed this film.
+Status code: 200
+Prediction: {'prediction': 1, 'sentiment': 'positive'}
+--------------------------------------------------
+Review: The movie was boring and disappointing.
+Status code: 200
+Prediction: {'prediction': 0, 'sentiment': 'negative'}
+--------------------------------------------------

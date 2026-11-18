@@ -16,21 +16,7 @@ total_requests = benchmark_results[0]["total_requests"]
 throughput = [
     total_requests / time
     for time in total_times
-]
-"""
-مثلاً لو:
-
-1000 requests
-10 seconds
-
-فالـ throughput:
-
-100 requests/second
-
-يعني:
-
-الـ API عالجت بمعدل 100 request كل ثانية
-"""
+]  # e.g. 1000 requests / 10 sec = 100 requests/second
 
 # ---------------- Print Results ----------------
 print("Benchmark Results")

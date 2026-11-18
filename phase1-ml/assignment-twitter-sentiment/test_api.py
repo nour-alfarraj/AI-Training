@@ -40,23 +40,3 @@ for tweet in tweets:
         print("Response:", response.text)
 
     print("-" * 60)
-
-    """
-    test_api.py
-      ↓
-POST /predict
-      ↓
-api.py
-      ↓
-clean
-      ↓
-TF-IDF
-      ↓
-SVM
-      ↓
-prediction
-      ↓
-response
-      ↓
-test_api.py
-    """

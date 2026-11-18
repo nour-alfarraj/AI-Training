@@ -1,0 +1,18 @@
+Training samples: 40000
+Testing samples: 10000
+Vocabulary size: 37818
+Training vectors created
+Testing vectors created
+Model training completed
+Accuracy: 0.892
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.90      0.89      0.89      5000
+           1       0.89      0.90      0.89      5000
+
+    accuracy                           0.89     10000
+   macro avg       0.89      0.89      0.89     10000
+weighted avg       0.89      0.89      0.89     10000
+

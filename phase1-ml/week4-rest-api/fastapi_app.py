@@ -76,18 +76,3 @@ def predict_sentiment(request: ReviewRequest):
     }
     # the main endpoint: receive a review -> clean it -> vectorize it
     # -> predict -> return the result as JSON.
-
-
-"""
-Request
-   ↓
-ReviewRequest
-   ↓
-preprocess()
-   ↓
-vectorize_review()
-   ↓
-model.predict()
-   ↓
-JSON response
-"""

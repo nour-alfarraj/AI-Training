@@ -1,0 +1,24 @@
+[nltk_data] Downloading package stopwords to
+[nltk_data]     C:\Users\User\AppData\Roaming\nltk_data...
+[nltk_data]   Package stopwords is already up-to-date!
+<class 'str'>
+forget said emeril rachael ray irrit person food network televis youv never seen minut meal cannot possibl begin comprehend unfathom annoy realli truli meant cant even begin boggl youv view show twice
+5949639
+['forget', 'said', 'emeril', 'rachael', 'ray', 'irrit', 'person', 'food', 'network', 'televis']
+0     90
+1    105
+2     72
+3     90
+4     38
+Name: review_length, dtype: int64
+Top 10 words: [('movi', 100959), ('film', 93946), ('one', 53814), ('like', 44077), ('time', 30698), ('good', 29342), ('make', 28671), ('charact', 27985), ('see', 27837), ('get', 27815)]
+TTR: 0.02086849302957709
+Hapax legomena ratio: 0.5903431056701031
+Dis legomena ratio: 0.10260953608247422
+Shannon entropy: 11.70334795247593
+Mean review length: 118.99278
+Median review length: 88.0
+Variance review length: 8031.087407871601
+Top 10 2-grams: [('look like', 3684), ('watch movi', 3097), ('ever seen', 2653), ('special effect', 2235), ('ive seen', 2230), ('dont know', 2077), ('even though', 1941), ('see movi', 1938), ('main charact', 1908), ('one best', 1886)]
+Top 10 3-grams: [('ive ever seen', 1036), ('worst movi ever', 575), ('movi ever seen', 543), ('dont wast time', 374), ('movi ive ever', 365), ('movi ever made', 357), ('one worst movi', 327), ('film ever made', 317), ('movi ive seen', 310), ('film ive seen', 277)]
+Top 10 4-grams: [('movi ive ever seen', 323), ('worst movi ever seen', 276), ('one worst movi ever', 180), ('worst movi ive ever', 168), ('film ive ever seen', 166), ('worst movi ever made', 125), ('worst film ever seen', 120), ('one worst film ever', 96), ('one worst movi ive', 89), ('ive seen long time', 86)]

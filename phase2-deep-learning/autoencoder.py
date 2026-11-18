@@ -1,14 +1,7 @@
-"""
-An autoencoder is a neural network that learns to reconstruct
-its input through a compressed representation.
-
-It consists of three main parts:
-- Encoder: Compresses the input.
-- Bottleneck: Stores the compressed representation.
-- Decoder: Reconstructs the original input.
-
-The model is trained by minimizing reconstruction loss.
-"""
+# Autoencoder: learns word embeddings from a word co-occurrence matrix
+# (encoder compresses, decoder reconstructs, trained by minimizing
+# reconstruction loss), then uses the learned embeddings to classify
+# IMDB review sentiment with Logistic Regression.
 
 # 1.---------------- Imports ----------------
 

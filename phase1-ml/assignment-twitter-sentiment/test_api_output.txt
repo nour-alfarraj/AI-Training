@@ -1,0 +1,23 @@
+============================================================
+API TEST RESULTS
+============================================================
+
+Tweet: I absolutely love this game! It is amazing!
+Status code: 200
+Prediction: Positive
+------------------------------------------------------------
+
+Tweet: This game is terrible. I hate it.
+Status code: 200
+Prediction: Negative
+------------------------------------------------------------
+
+Tweet: The game was released on Tuesday.
+Status code: 200
+Prediction: Positive
+------------------------------------------------------------
+
+Tweet: The company announced a new product today.
+Status code: 200
+Prediction: Negative
+------------------------------------------------------------

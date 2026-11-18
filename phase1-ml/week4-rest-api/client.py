@@ -1,16 +1,8 @@
 import requests  # requests to send HTTP calls
 import time
 import json
-from concurrent.futures import ThreadPoolExecutor  # to run parallel requests with threads
-"""
-ليش استخدمنا Threads؟
-
-لأن إرسال HTTP request فيه I/O waiting.
-
-البرنامج يرسل request ثم ينتظر response من السيرفر.
-
-فالـ threads مناسبة جدًا لهذا النوع من العمل
-"""
+from concurrent.futures import ThreadPoolExecutor  # threads suit this since
+# sending an HTTP request is mostly I/O waiting for the server's response
 
 url = "http://127.0.0.1:8000/predict"  # local server address
 
@@ -41,30 +33,12 @@ def run_benchmark(total_requests, parallel_requests): # هدف هذا الملف
     successful = results.count(200)
 
     return total_time, successful
-"""
-executor هون ببساطة هو الأداة اللي بتساعدنا نشغّل عدة send_request() بشكل متزامن/متوازي نسبيًا بدل ما نبعتهم واحد واحد.
-
-              FastAPI
-                 ↑
-       5 requests at a time
-       ↑  ↑  ↑  ↑  ↑
-      R1 R2 R3 R4 R5
-       
-      ثم R6 R7 R8 R9 R10
-       
-      ... لحد R1000
-"""
+# executor runs several send_request() calls concurrently instead of one at a time
 
 # ---------------- Run across every required parallelism level ----------------
-"""
-This loop is what actually satisfies both assignment bullet points:
-- "send 1000 requests, each 5 in parallel" -> parallel=5
-- "10 in parallel, gradually increase up to 100" -> parallel=10,20,40,60,80,100
-The original fixed parallel_requests=100 version only ran ONE of these
-levels, so it could not answer the assignment's parallelism comparison
-on its own -- this loop runs every required level and saves the results
-so plot_results.py can read them.
-"""
+# Runs every required parallelism level (5, then 10 up to 100) in one
+# pass and saves the results so plot_results.py can read them, instead
+# of only testing one fixed level.
 
 total_requests = 1000 # Send 1000 requests.
 parallel_levels = [5, 10, 20, 40, 60, 80, 100]
@@ -91,29 +65,3 @@ with open("benchmark_results.json", "w") as f:
     json.dump(benchmark_results, f, indent=2)
 
 print("\nSaved results to benchmark_results.json")
-
-"""
-client.py
-    │
-    ├── 1000 requests
-    │
-    ├── 5 parallel
-    ├── 10 parallel
-    ├── 20 parallel
-    ├── ...
-    └── 100 parallel
-             │
-             ▼
-        Measure time
-             │
-             ▼
-   Calculate throughput
-             │
-             ▼
-      plot_results.py
-             │
-       ┌─────┴─────┐
-       ▼           ▼
- Processing      Throughput
-   Time            Graph
-"""

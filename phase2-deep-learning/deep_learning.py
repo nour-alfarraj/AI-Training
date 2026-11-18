@@ -2,35 +2,8 @@ import tensorflow as tf
 import torch
 
 
-# 1.---------------- Theory ----------------
-
-"""
-Computation Graph:
-
-A computation graph shows the steps and mathematical operations in a neural network.
-It shows how the input moves through the network to make a prediction and calculate the loss.
-During backpropagation, it helps calculate the gradients for the weights.
-"""
-
-"""
-Backpropagation:
-
-Backpropagation is the process of calculating how much each weight affected the loss.
-It starts from the loss and moves backward through the network.
-It calculates the gradients, which are then used by gradient descent to update the weights.
-"""
-
-"""
-Deep Learning Framework:
-
-A deep learning framework provides tools to build and train neural networks.
-It handles tensors, mathematical operations, automatic differentiation,
-gradient calculation, and GPU or CPU execution.
-
-Without a framework, we would need to implement tensor operations,
-the forward pass, gradient calculation using backpropagation,
-and parameter updates ourselves.
-"""
+# See NOTES.md for the theory: computation graphs, backpropagation,
+# and what a deep learning framework handles for you.
 
 
 # 2.---------------- TensorFlow ----------------
@@ -46,17 +19,7 @@ tensor = tf.constant(values)
 print("Tensor:", tensor)
 
 
-# Mathematical Operations
-
-"""
-tensor + 2
-
-The operation is applied to each element.
-
-For example:
-[1, 2, 3, 4] + 2
-→ [3, 4, 5, 6]
-"""
+# Mathematical Operations (applied element-wise, e.g. [1,2,3,4] + 2 -> [3,4,5,6])
 
 addition = tensor + 2
 print("Addition:", addition)
@@ -98,15 +61,8 @@ print("Division:", division)
 
 
 # 4.---------------- Gradient Descent - By Hand ----------------
-
-"""
-Gradient Descent:
-
-We start with an initial value for x and update it step by step.
-The gradient tells us which direction to move.
-We use the learning rate to control the size of each step.
-We repeat this until x gets close to the minimum of the function.
-"""
+# Start at an initial x and step it toward the minimum, using the
+# gradient for direction and the learning rate for step size.
 
 x = 0
 
@@ -121,19 +77,6 @@ for i in range(iterations):
 
 
 print("Minimum x:", x)
-
-
-"""
-Initial x
-   ↓
-Calculate gradient
-   ↓
-Update x
-   ↓
-Repeat
-   ↓
-x gets closer to 6
-"""
 
 
 # 5.---------------- Gradient Descent - TensorFlow ----------------
@@ -169,21 +112,6 @@ for i in range(iterations):
 print("Minimum x:", x.numpy())
 
 
-"""
-Function
-   ↓
-GradientTape records the operations
-   ↓
-TensorFlow calculates the gradient
-   ↓
-Update x
-   ↓
-Repeat 20 times
-   ↓
-x ≈ 6
-"""
-
-
 # 6.---------------- Gradient Descent - PyTorch ----------------
 
 x = torch.tensor(0.0, requires_grad=True)
@@ -212,32 +140,6 @@ for i in range(iterations):
 
     # Reset the gradient
 
-    x.grad.zero_()
-
-"""
-In PyTorch, gradients accumulate by default when calculated using backward().
-Therefore, we reset them after the update so that the previous gradient
-does not accumulate with the gradient from the next iteration.
-"""
+    x.grad.zero_()  # PyTorch accumulates gradients by default -- must reset each iteration
 
 print("Minimum x:", x.item())
-
-
-"""
-Function
-   ↓
-Calculate the gradient
-   ↓
-Update x
-   ↓
-Repeat
-   ↓
-x ≈ 6
-"""
-
-
-# 7.---------------- Compare Results and Notes ----------------
-
-# By Hand     → 5.9308247
-# TensorFlow  → 5.9308248
-# PyTorch     → 5.9308248

@@ -10,27 +10,10 @@ from preprocessing import preprocess
 
 
 # ---------------- SVM: How it works, and how it differs from Logistic Regression ----------------
-"""
-How does SVM work, and why is it different from Logistic Regression?
-
-Logistic Regression computes a probability for each point using ALL the
-data. SVM finds the line that maximizes the margin between classes,
-based only on the closest points (support vectors) -- far points have
-zero influence.
-
-Hard margin assumes perfect separation (rarely realistic for real data
-like IMDB reviews). Soft margin allows some mistakes near the boundary,
-with a penalty for each.
-
-C controls the tolerance for mistakes: large C = strict, narrower
-margin, closer to hard margin (risk of overfitting). Small C =
-tolerant, wider margin, closer to soft margin.
-
-Note: sklearn has no literal "hard margin" mode -- it's approximated
-below with a very large C (C=1e6). LinearSVC is used instead of
-SVC(kernel='linear') because it scales much better to this many
-samples/features.
-"""
+# See NOTES.md for the theory. Note: sklearn has no literal "hard margin"
+# mode -- approximated below with a very large C (C=1e6). LinearSVC is
+# used instead of SVC(kernel='linear') because it scales much better to
+# this many samples/features.
 
 
 # ---------------- Data Preprocessing ----------------
@@ -249,14 +232,6 @@ report_metrics(
     "Hard Margin - Validation"
 )
 
-"""
-Training Accuracy = 99.99%
-Validation Accuracy = 86.55%
-
-This is clear evidence of overfitting.
-"""
-
-
 # ---------------- Soft Margin + Tuning C ----------------
 
 C_values = [0.001, 0.01, 0.1, 1, 10]
@@ -295,19 +270,6 @@ print(
     f" | Validation F1: {best_f1:.4f}"
 )
 
-"""
-C = 0.001 -> F1 = 0.8960
-C = 0.01  -> F1 = 0.9004  <- best
-C = 0.1   -> F1 = 0.8823
-C = 1     -> F1 = 0.8727
-C = 10    -> F1 = 0.8667
-
-So:
-
-best_C = 0.01
-"""
-
-
 # ---------------- Final Model ----------------
 
 final_model = LinearSVC(
@@ -324,49 +286,3 @@ report_metrics(
     test_pred,
     f"Soft Margin - Test (C={best_C})"
 )
-
-"""
-Soft Margin with:
-
-C = 0.01
-
-gave:
-
-Accuracy = 90.32%
-F1 = 90.37%
-
-Compared to Hard Margin:
-
-Training Accuracy = 99.99%
-Validation Accuracy = 86.55%
-
-So hard margin was too strict on the training data, while soft margin
-allowed some mistakes and performed better on unseen data.
-"""
-
-
-# ---------------- Observations ----------------
-
-"""
-Observations:
-
-- Hard margin:
-  Training Accuracy = 99.99%
-  Validation Accuracy = 86.55%
-  This indicates overfitting.
-
-- Soft margin validation F1:
-  C=0.001 -> 0.8960
-  C=0.01  -> 0.9004  (best)
-  C=0.1   -> 0.8823
-  C=1     -> 0.8727
-  C=10    -> 0.8667
-
-- Best C = 0.01.
-
-- Final test results:
-  Accuracy = 0.9032
-  F1-score = 0.9037
-
-- Smaller C performed better in this experiment.
-"""

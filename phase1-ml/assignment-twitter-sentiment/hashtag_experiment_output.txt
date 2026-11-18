@@ -1,0 +1,4 @@
+  variant  f1_macro  vocab_size
+ attached    0.9818      180682
+separated    0.9818      180682
+  removed    0.9857      180682

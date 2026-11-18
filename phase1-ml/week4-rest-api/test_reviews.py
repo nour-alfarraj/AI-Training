@@ -20,20 +20,3 @@ for review in test_reviews:
     print("Status code:", response.status_code)
     print("Prediction:", response.json())
     print("-" * 50)
-
-
-"""
-Request
-   ↓
-ReviewRequest
-   ↓
-preprocess()
-   ↓
-vectorize_review()
-   ↓
-model.predict()
-   ↓
-Positive / Negative
-   ↓
-JSON response
-"""

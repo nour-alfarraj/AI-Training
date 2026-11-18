@@ -31,13 +31,9 @@ data['clean_review'] = data['review'].apply(preprocess)
 
 
 # ---------------- Basic Text Vectorization ----------------
-"""
-Machine learning models don't understand text, only numbers. Vectorization
-converts text into numerical vectors so models can process them.
-"""
 
 
-# ---------------- Word Frequency ---------------- 
+# ---------------- Word Frequency ----------------
 
 def word_frequency(tokens):
     word_freq = {}
@@ -157,13 +153,8 @@ print("Sum of TF-IDF scores:", sum(tfidf_vector))
 
 
 # ---------------- Filtering the Vocabulary ----------------
-"""
-It's not feasible to vectorize all 124,160 words -- most of them are
-either too rare to be useful (appeared once or twice in the whole
-dataset, likely noise or typos) or don't add real distinguishing value.
-So instead of using the full vocabulary, we keep only words that
-appeared at least `min_count` times across the whole corpus.
-"""
+# Keep only words appearing >= min_count times (most of the 124k-word
+# vocabulary is rare noise/typos that don't add distinguishing value).
 
 
 def build_filtered_vocabulary(all_words, min_count=5):

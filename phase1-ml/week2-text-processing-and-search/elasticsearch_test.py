@@ -20,17 +20,7 @@ index_name = "imdb_reviews"
 print("Index exists:", client.indices.exists(index=index_name))  # متل "الجدول" أو "المجلد" يلي رح تتخزن فيه الداتا
 
 
-# ---------------- Add Documents ----------------
-"""
-Add Documents == indexing
-
-كل مرة بتنادي client.index(...):
-
-- الـ document: بياخد الداتا يلي بعتيتيها ({"review": "...", "sentiment": "..."})
-- يعمل tokenize: بيقسم النص لكلمات (tokens) -- بيعمل preprocessing شبيه يلي عملناه يدويًا
-- يبني inverted index تلقائيًا بالخلفية: يربط كل كلمة برقم الـ document
-- يخزن كل شي: الـ document الأصلي + الـ index بحيث يصير جاهز للبحث
-"""
+# ---------------- Add Documents (== indexing) ----------------
 
 documents = [
     {
@@ -88,19 +78,3 @@ for hit in response["hits"]["hits"]:
 
     # "_source" contains the original document that we stored
     print(hit["_source"])
-
-"""
-"amazing"
-   ↓
-Elasticsearch يبحث عنها
-   ↓
-يجد الـ documents المطابقة
-   ↓
-يعطي كل document Score
-   ↓
-يرتب النتائج حسب الـ Score
-   ↓
-يعرض النتائج
-   ↓
-"_source" = الـ document نفسه اللي خزناه
-"""

@@ -32,14 +32,6 @@ print("\nSentiment distribution:")
 print(train_df['sentiment'].value_counts())  # توزيع الـclasses
 
 
-# Always Check Raw Data First
-
-"""
-General rule: always look at the raw data before making any changes.
-This gives us a reference point to compare after cleaning.
-"""
-
-
 # 2.---------------- Clean data ----------------
 
 train_df = train_df.dropna(subset=['text'])  # remove missing text
@@ -141,29 +133,11 @@ print(
 
 # 6.---------------- Logistic Regression tuning ----------------  نحسن الـ model
 
-cv = StratifiedKFold(  # Stratified يعني نحافظ على توزيع الـclasses قدر الإمكان
+cv = StratifiedKFold(  # Stratified -> keep each class's proportion in every fold
     n_splits=3,
     shuffle=True,
     random_state=42
 )
-"""
-Data
- ↓
-Split into 3 parts
-
-Fold 1 → validation
-Fold 2 + 3 → training
-
-ثم:
-
-Fold 2 → validation
-Fold 1 + 3 → training
-
-ثم:
-
-Fold 3 → validation
-Fold 1 + 2 → training
-"""
 
 param_grid = {
     'C': [0.01, 0.1, 1, 10, 100]
@@ -304,22 +278,8 @@ print("Linear SVM F1-macro:", svm_f1)
 
 
 # 12.---------------- Model Selection ----------------
-
-"""
-Model Selection:
-
-I trained and compared two models:
-Logistic Regression and Linear SVM.
-
-The models were tuned using GridSearchCV with different
-values of C.
-
-The final model was selected based on validation accuracy
-and cross-validation F1-macro.
-
-The model with the better overall performance was selected
-as the final model.
-"""
+# Both models were tuned with GridSearchCV over C; the final model is
+# whichever has the better validation accuracy and CV F1-macro.
 
 if svm_accuracy >= logistic_accuracy and svm_f1 >= logistic_f1:
 

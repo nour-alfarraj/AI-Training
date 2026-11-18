@@ -1,0 +1,14 @@
+[nltk_data] Downloading package stopwords to
+[nltk_data]     C:\Users\User\AppData\Roaming\nltk_data...
+[nltk_data]   Package stopwords is already up-to-date!
+One-Hot vector length: 124160
+Sum of 1s: 79
+Count vector length: 124160
+Sum of counts: 90
+TF-IDF vector length: 124160
+Sum of TF-IDF scores: 3.7660757658230715
+Original vocabulary size: 124160
+Filtered vocabulary size: 28641
+Filtered One-Hot vector length: 28641
+Filtered Count vector length: 28641
+Filtered TF-IDF vector length: 28641

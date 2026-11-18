@@ -1,0 +1,5 @@
+TTR: 1.0
+Bigrams: ['I love', 'love this', 'this movie']
+Trigrams: ['I love this', 'love this movie']
+Unique words: {'I', 'this', 'movie', 'love'}
+Top 10 : [('I', 1), ('love', 1), ('this', 1), ('movie', 1)]

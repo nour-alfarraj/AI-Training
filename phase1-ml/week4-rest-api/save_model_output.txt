@@ -1,0 +1,3 @@
+Model saved successfully as model.pkl
+Vocabulary saved successfully as vocab_index.pkl
+Vocabulary size: 37818

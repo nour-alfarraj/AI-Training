@@ -1,42 +1,6 @@
-# 1.---------------- Theory ----------------
-
-"""
-Q1. What is a recurrent unit and a hidden state?
-
-A recurrent unit processes one element of a sequence at a time.
-At each time step, it uses the current input and the previous
-hidden state to calculate a new hidden state.
-
-The hidden state is an internal representation that carries
-information from previous time steps and is updated as new
-elements are processed.
-
-
-Q2. What type of data does an RNN process?
-
-RNNs are designed for sequential data, where the order of
-elements matters. Examples include text, time-series data,
-audio signals, and sequences of events.
-
-
-Q3. Why is using a vanilla RNN not a good idea?
-What are LSTMs and GRUs, and why are they better?
-
-Vanilla RNNs can suffer from the vanishing gradient problem,
-which makes learning long-term dependencies difficult.
-
-LSTM (Long Short-Term Memory) uses gates and a separate cell
-state to control information flow and help preserve useful
-information over longer sequences.
-
-GRU (Gated Recurrent Unit) also uses gates to control
-information flow, but it does not have a separate cell state.
-
-LSTMs and GRUs are designed to learn long-term dependencies
-better than vanilla RNNs, although performance depends on
-the task and dataset.
-"""
-
+# LSTM classifier for IMDB sentiment. See NOTES.md for the theory
+# (recurrent units/hidden state, what RNNs process, why vanilla RNNs
+# struggle and how LSTM/GRU address it).
 
 # 2.---------------- Import Libraries ----------------
 
@@ -786,18 +750,3 @@ print(
         labels=[0, 1],
     )
 )
-
-
-# 19.---------------- Results and Conclusion ----------------
-
-"""
-The LSTM classifies IMDB reviews as positive or negative.
-
-The best checkpoint is selected using validation loss.
-The test set is used for final evaluation.
-
-Record the actual metrics after completing the full experiment.
-
-Quick-test mode runs only one epoch to check that the pipeline
-works. Its results should not be treated as final model results.
-"""

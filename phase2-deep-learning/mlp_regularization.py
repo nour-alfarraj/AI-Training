@@ -1,124 +1,8 @@
-"""
-1. VANISHING AND EXPLODING GRADIENTS
-------------------------------------
-
-Vanishing Gradients:
-Vanishing gradients occur when gradients become extremely small
-during backpropagation. As a result, the weights receive very
-small updates, and the earlier layers learn very slowly or may
-nearly stop learning.
-
-Exploding Gradients:
-Exploding gradients occur when gradients become extremely large
-during backpropagation. This causes excessively large weight
-updates and makes training unstable. Numerical errors such as
-inf or NaN may occur.
-
-Causes and Numerical Stability:
-Backpropagation involves multiplying derivatives across multiple
-layers. Repeated multiplication by small values can produce
-extremely small gradients, while multiplication by large values
-can produce extremely large gradients.
-
-Computers use floating-point numbers with limited precision and
-range. Very small values may cause underflow, while very large
-values may cause overflow.
-
-
-2. TECHNIQUES TO AVOID VANISHING AND EXPLODING GRADIENTS
----------------------------------------------------------
-
-1. ReLU Activation:
-ReLU helps reduce the vanishing gradient problem compared with
-Sigmoid in many deep networks. However, it does not eliminate
-the problem completely.
-
-2. Proper Weight Initialization:
-Xavier initialization is commonly used with Sigmoid and Tanh,
-while He (Kaiming) initialization is commonly used with ReLU.
-These methods help maintain suitable activation and gradient
-scales during training.
-
-3. Gradient Clipping:
-Gradient clipping limits the magnitude of gradients before
-updating the weights. It helps reduce the risk of exploding
-gradients.
-
-4. Normalization Techniques:
-Techniques such as Batch Normalization can improve training
-stability, but they do not guarantee that vanishing or exploding
-gradients will be eliminated.
-
-
-3. MAIN REGULARIZATION TECHNIQUES
-----------------------------------
-
-Regularization techniques help reduce overfitting and improve
-a model's ability to generalize to unseen data.
-
-1. L1 Regularization:
-Adds a penalty based on the absolute values of the weights
-and may encourage some weights to become zero.
-
-2. L2 Regularization (Weight Decay):
-Penalizes large weights and encourages smaller weight values.
-
-3. Dropout:
-Randomly disables some neurons during training to reduce
-over-reliance on specific neurons.
-
-4. Early Stopping:
-Stops training when validation loss stops improving and
-restores the weights from the best epoch.
-
-5. Data Augmentation:
-Creates modified training examples while preserving their
-correct labels to improve generalization.
-
-6. Reducing Model Complexity:
-Reducing the number of layers or neurons can lower the risk
-of overfitting, although excessive reduction may cause
-underfitting.
-
-
-4. IMDB MLP CLASSIFICATION EXPERIMENT
---------------------------------------
-
-Objective:
-Implement an IMDB MLP classifier using techniques to reduce
-numerical instability and overfitting, then compare its test
-accuracy with the original model.
-
-Input Representation:
-TF-IDF with a maximum of 10,000 features.
-
-Dataset Split:
-Training: 35,000 reviews
-Validation: 5,000 reviews
-Testing: 10,000 reviews
-
-Model Architecture:
-Input: 10,000 features
-Hidden layer 1: 128 neurons + ReLU
-Hidden layer 2: 64 neurons + ReLU
-Output: 1 logit
-
-Techniques Applied:
-- ReLU activation
-- He initialization for hidden layers
-- Xavier initialization for the output layer
-- Gradient clipping with max_norm = 1.0
-- Dropout with p = 0.3
-- Weight decay = 0.0001
-- Early stopping with patience = 3
-- Best model checkpoint based on validation loss
-
-Loss Function:
-BCEWithLogitsLoss
-
-Optimizer:
-Adam with learning rate = 0.001
-"""
+# IMDB MLP classifier using techniques to reduce numerical instability
+# and overfitting (He/Xavier init, gradient clipping, dropout, weight
+# decay, early stopping), compared against the plain original MLP.
+# See NOTES.md for the theory (vanishing/exploding gradients, and the
+# regularization techniques used here).
 
 import copy  # Creates an independent copy of the model's weights so the best weights can be restored later.
 import random
@@ -132,32 +16,11 @@ import torch.nn as nn  # Provides neural network components such as Linear, ReLU
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import classification_report, confusion_matrix
-
-"""
-These metrics are used to evaluate the model after training:
-
-- classification_report: Displays Precision, Recall, F1-score, and Support.
-- confusion_matrix: Shows the number of correct and incorrect predictions for each class.
-"""
-
 from torch.utils.data import TensorDataset, DataLoader
-
-"""
-TensorDataset:
-Pairs each input sample with its correct label.
-
-DataLoader:
-Divides the dataset into smaller batches so the model can process
-the training data in batches instead of all at once.
-"""
 
 
 # 1.---------------- Set Random Seeds ----------------
-
-"""
-The main goal is to make the results reproducible, especially
-when comparing the original model with the regularized model.
-"""
+# Makes results reproducible, especially for comparing original vs. regularized.
 
 SEED = 42
 
@@ -214,18 +77,8 @@ X_train_tfidf = vectorizer.fit_transform(X_train)
 X_val_tfidf = vectorizer.transform(X_val)
 X_test_tfidf = vectorizer.transform(X_test)
 
-"""
-Important: We fit TF-IDF only on the training data.
-
-Training:
-fit_transform
-
-Validation and Testing:
-transform only
-
-This helps prevent data leakage by ensuring that the vocabulary
-and IDF values are learned from the training data only.
-"""
+# fit_transform on training only, transform-only on val/test, so the
+# vocabulary and IDF values come from training data alone (no leakage).
 
 
 # 5.---------------- Convert TF-IDF to PyTorch Tensors ----------------
@@ -260,18 +113,6 @@ y_test_tensor = torch.tensor(
     dtype=torch.float32
 )
 
-"""
-Data conversion pipeline:
-
-TF-IDF sparse matrix
-        ↓
-Dense NumPy array
-        ↓
-PyTorch Tensor
-        ↓
-MLP
-"""
-
 
 # 6.---------------- Build the Original MLP ----------------
 
@@ -289,45 +130,20 @@ class OriginalMLP(nn.Module):
             nn.Linear(64, 1)
         )
 
-        # Initialize the weights
-
-        """
-        Each Linear layer has trainable weights and biases.
-        These parameters affect how the network learns, so they
-        need suitable initial values before training.
-
-        We use two initialization methods:
-
-        - Kaiming Initialization: For hidden layers that use ReLU.
-        - Xavier Initialization: For the output layer in this design.
-        """
+        # Initialize the weights: Kaiming for ReLU hidden layers, Xavier
+        # for the output layer (ReLU itself has no weights/biases to init).
 
         for layer in self.model:
             if isinstance(layer, nn.Linear):  # Check whether the layer is a Linear layer.
 
                 if layer.out_features == 1:
-                    # Use Xavier Initialization for the output layer.
                     nn.init.xavier_uniform_(layer.weight)
 
                 else:
-                    # Use Kaiming Initialization for layers that use ReLU.
                     nn.init.kaiming_normal_(
                         layer.weight,
                         nonlinearity="relu"
                     )
-
-                """
-                Not every layer has trainable weights and biases.
-                For example, ReLU does not have weights or biases.
-
-                A Linear layer calculates values using weights and
-                biases. ReLU then applies a simple mathematical
-                operation to each value.
-
-                ReLU does not need to learn weights or biases to
-                perform this operation. It applies the same rule
-                to the values it receives.
-                """
 
                 nn.init.zeros_(layer.bias)
 
@@ -353,19 +169,8 @@ class RegularizedMLP(nn.Module):
 
             nn.Linear(64, 1)
         )
-        """
-        During training, we use:
-        model.train()
-
-        This activates Dropout.
-
-        During evaluation, we use:
-        model.eval()
-
-        This stops Dropout from randomly disabling activations
-        and uses the full network according to PyTorch's Dropout
-        behavior. This allows us to evaluate the model consistently.
-        """
+        # model.train() activates Dropout; model.eval() disables it so
+        # evaluation always uses the full network, consistently.
 
         # Initialize the weights
 
@@ -385,25 +190,6 @@ class RegularizedMLP(nn.Module):
 
     def forward(self, x):
         return self.model(x)
-
-
-"""
-Original MLP:
-
-10,000 inputs
-     ↓
-128 neurons
-     ↓
-ReLU
-     ↓
-64 neurons
-     ↓
-ReLU
-     ↓
-1 output
-
-The regularized MLP adds Dropout after the hidden layers.
-"""
 
 
 # 8.---------------- Prepare the Models and Training Settings ----------------
@@ -429,17 +215,7 @@ train_loader = DataLoader(
     batch_size=BATCH_SIZE,
     shuffle=True  # Shuffles the order of training samples.
 )  # Processes the training data in batches instead of all at once.
-
-"""
-What is the difference between BATCH_SIZE = 64 and EPOCHS = 20?
-
-BATCH_SIZE:
-The number of training samples processed in one batch.
-
-EPOCHS:
-The maximum number of times the model can pass through the
-entire training dataset.
-"""
+# BATCH_SIZE = samples per batch; EPOCHS = max passes over the full dataset.
 
 
 # 9.---------------- Training Function ----------------
@@ -449,35 +225,11 @@ def train_model(model, optimizer, use_gradient_clipping):
     best_val_loss = float("inf")
     best_model_state = None
     epochs_without_improvement = 0
-
-    """
-    best_val_loss:
-    Stores the lowest validation loss achieved so far.
-    It starts at infinity so the first finite validation loss
-    can become the best validation loss.
-
-    best_model_state:
-    Stores an independent copy of the model's weights and biases
-    whenever the validation loss improves.
-
-    model.state_dict():
-    Returns the model's current learnable parameters, including
-    the weights and biases.
-
-    copy.deepcopy(...):
-    Creates an independent copy of those parameter values so
-    later training updates do not change the saved copy.
-
-    epochs_without_improvement:
-    Counts consecutive epochs without an improvement in validation
-    loss. The counter resets to zero whenever validation loss
-    improves.
-
-    Early Stopping:
-    If validation loss fails to improve for PATIENCE consecutive
-    epochs, training stops early. With PATIENCE = 3, training
-    stops after three consecutive epochs without improvement.
-    """
+    # best_val_loss starts at infinity so the first real loss replaces
+    # it; best_model_state is a deepcopy snapshot of the weights taken
+    # whenever validation loss improves, so later updates don't affect
+    # it; training stops early once PATIENCE epochs pass with no
+    # improvement to best_val_loss.
 
     for epoch in range(EPOCHS):
 
@@ -701,24 +453,3 @@ torch.save(
 )
 
 print("\nRegularized model saved successfully.")
-
-
-"""
-Results and Discussion
-
-This section summarizes the results observed in the experiment.
-The exact accuracy values and evaluation metrics are printed
-during execution.
-
-When interpreting the results, compare the test accuracy,
-Precision, Recall, F1-score, and confusion matrices of both
-models.
-
-A lower test accuracy does not automatically mean that
-regularization is ineffective. Its impact depends on the
-dataset, model architecture, and regularization settings.
-
-Gradient magnitudes were not measured directly, so the results
-do not establish whether vanishing or exploding gradients
-occurred during training.
-"""

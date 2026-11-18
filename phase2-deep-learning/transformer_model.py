@@ -1,44 +1,7 @@
-# 1.---------------- Theory ----------------
-
-"""
-Q1. What is a Transformer network?
-
-A Transformer is a neural network architecture that uses attention
-to learn relationships between tokens in a sequence. Unlike an LSTM,
-self-attention can process token representations in parallel.
-
-Q2. What does the Embedding layer do?
-
-The Embedding layer maps each token ID to a trainable dense vector.
-These vectors are updated during training to learn useful representations
-of words.
-
-Q3. What is self-attention?
-
-Self-attention allows each token to assign different importance weights
-to tokens in the same sequence. It uses Query, Key, and Value vectors.
-
-Attention(Q, K, V) = softmax(Q K^T / sqrt(d_k)) V
-ls
-Q4. What is a CLASS token?
-
-A CLASS token is a special token added to the beginning of a sequence.
-After self-attention, its representation is used for classification.
-
-Q5. What is positional encoding?
-
-Self-attention does not explicitly encode token order by itself.
-Positional embeddings provide information about token positions and
-are added to token embeddings.
-
-Q6. Why compare the three models?
-
-The LSTM model is a baseline. The second model replaces the LSTM with
-self-attention. The third adds positional embeddings to investigate
-whether explicit position information improves sentiment classification.
-The conclusion must be based on the measured test results.
-"""
-
+# Compares three IMDB sentiment models: LSTM baseline, self-attention
+# (no positional info), and self-attention + learnable positional
+# embeddings. See NOTES.md for the theory (Transformers, self-attention,
+# the CLASS token, positional encoding) and the results.
 
 # 2.---------------- Import Libraries ----------------
 
@@ -62,12 +25,11 @@ from sklearn.metrics import (
     confusion_matrix,
 )
 from sklearn.model_selection import train_test_split
-from torch.nn.utils.rnn import pack_padded_sequence  # حتى يعرف LSTM الطول الحقيقي لكل مراجعة، وما يكمل معالجة خطوات Padding باعتبارها جزءًا من التسلسل الحقيقي.
+from torch.nn.utils.rnn import pack_padded_sequence  # lets LSTM know each review's real length, ignoring padded steps
 from torch.utils.data import Dataset, DataLoader
 
 
 # 3.---------------- Configuration ----------------
-# حتى يعرف LSTM الطول الحقيقي لكل مراجعة، وما يكمل معالجة خطوات Padding باعتبارها جزءًا من التسلسل الحقيقي.
 
 SEED = 42
 DATA_PATH = "IMDB Dataset.csv"
@@ -128,12 +90,6 @@ def load_data(path):
     data = data[["review", "sentiment"]].dropna().copy()
     data["review"] = data["review"].astype(str)
     data["sentiment"] = data["sentiment"].astype(str).str.lower().str.strip()
-    """
-    هون بنوحّد طريقة التعامل مع البيانات:
-- نحول المراجعات إلى نصوص.
-- نحول التصنيفات إلى أحرف صغيرة.
-- نحذف المسافات الزائدة من بداية التصنيف ونهايته.
-    """
 
     label_mapping = {"negative": 0, "positive": 1}
     data = data[data["sentiment"].isin(label_mapping)].copy()
@@ -208,13 +164,8 @@ def encode_review(review, add_class_token=False):
     if add_class_token:
         token_ids = [CLASS_ID] + token_ids
 
-    length = len(token_ids)
+    length = len(token_ids)  # saved before padding, so LSTM can ignore the padded positions later
     token_ids += [PAD_ID] * (MAX_LENGTH - length)
-    """
-    نحفظ الطول الحقيقي قبل إضافة Padding.
-إذا كانت المراجعة تحتوي على 5 Tokens فقط، يصبح تمثيلها بطول 200 بعد إضافة أصفار في النهاية.
-    ليش نحتاج الطول الحقيقي؟ لأن نموذج LSTM يستخدمه لاحقًا لتجاهل Padding أثناء معالجة التسلسل.
-    """
 
     return token_ids, length
 
@@ -603,16 +554,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-"""
-The LSTM model achieved an accuracy of 85.76% and an F1-score of 85.36%.
-
-The Self-Attention model without positional encoding achieved better results, with an accuracy of 86.92% and an F1-score of 87.15%.
-
-After adding learnable positional embeddings, the accuracy increased slightly to 86.98%, while the F1-score decreased to 86.62%. Precision increased, but recall decreased.
-
-In conclusion, the Self-Attention model without positional encoding achieved the highest F1-score in this experiment. 
-Adding positional embeddings resulted in a very small improvement in accuracy but did not improve the overall F1-score. 
-Therefore, positional encoding had a limited and mixed effect on the model's performance in this experiment.
-"""

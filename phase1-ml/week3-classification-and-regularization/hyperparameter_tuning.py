@@ -9,9 +9,7 @@ from sklearn.linear_model import LogisticRegression
 
 data = pd.read_csv("IMDB Dataset.csv")
 
-# التنظيف موجود بـ preprocessing.py (مشترك بين الأربع ملفات)
-# تفاصيل ليش اخترنا هاد التنظيف بالذات وأدلته موجودة هناك وبـ preprocessing_experiment.py
-
+# cleaning is shared across this folder's scripts -- see preprocessing.py
 
 data['clean_review'] = data['review'].apply(preprocess)
 data['label'] = data['sentiment'].map({'positive': 1, 'negative': 0})
@@ -86,61 +84,11 @@ def report_metrics(y_true, y_pred, label=""):
     print("Recall    (positive=1):", recall_manual(y_true, y_pred, positive_class=1))
     print("F1-score  (positive=1):", f1_manual(y_true, y_pred, positive_class=1))
 
-# ---------------- 1. Why a Separate Validation Set ----------------
-"""
-Why do we need a separate validation set?
-
-A hyperparameter (like C) is a setting WE choose before training -- the
-model can't learn it by itself (unlike the weights, which it learns in fit).
-
-If we used the test set to choose hyperparameters (like C), it becomes
-indirectly "known" — our choices are influenced by it, and the final
-evaluation looks more optimistic than reality.
-
-The fix: use a validation set to try hyperparameters and pick the best
-one, keeping the test set completely untouched for one final evaluation.
-That's why we split into train / validation / test:
-- Training: the model learns from it.
-- Validation: we test different choices (like a practice quiz).
-- Test: the real final evaluation, used only once.
-"""
-
-
-# ---------------- 2. Hyperparameter Tuning Methods ----------------
-"""
-List 2 hyperparameter tuning methods:
-
-1. Grid Search:
-   Tries every possible combination of predefined hyperparameter values.
-   For example, if C has [0.1, 1, 10] and l1_ratio has [0.3, 0.5, 0.7],
-   Grid Search tries all combinations (3x3 = 9 runs) and picks the best
-   one based on validation set performance.
-
-2. Random Search:
-   Instead of trying every combination, it tries a random sample of
-   combinations. Much faster than Grid Search when there are many
-   hyperparameters or a wide range of values, and in practice it often
-   reaches results close to Grid Search in much less time.
-
-Key difference: Grid Search is exhaustive and systematic (but slow for
-large search spaces -- e.g. 5 hyperparameters x 10 values = 100,000 runs),
-while Random Search is faster but not guaranteed to try every possibility.
-
-In this file we use a Grid Search over one hyperparameter (C), written
-manually as a loop.
-"""
-
-# ---------------- 3. Train/Validation/Test Split + Hyperparameter Search ----------------
-"""
-Metric chosen: F1-score.
-
-We use F1 instead of plain accuracy because accuracy can be misleading
-when the data is imbalanced (as we saw in the class-reduction experiment
-in classification_metrics.py). F1 balances precision and recall, giving
-a fairer picture of the model's real performance.
-"""
-
-# --------------------------------------------------------------------------------------------
+# ---------------- Train/Validation/Test Split + Hyperparameter Search ----------------
+# Metric: F1-score (more robust to imbalance than plain accuracy).
+# See NOTES.md for why a separate validation set is needed and a
+# comparison of Grid Search vs. Random Search. This file implements a
+# manual Grid Search over one hyperparameter (C).
 
 # ---- Step 1: split into train (60%) / validation (20%) / test (20%) ----
 
@@ -213,56 +161,11 @@ test_predictions = final_model.predict(X_test_vectors)
 
 report_metrics(y_test, test_predictions, label=f"(final model, C={best_C}, on TEST set)")
 
-"""
-Note on the results above:
 
-Performance vs. C rises to a peak, then drops -- not a straight line up
-or down. This reflects the bias-variance trade-off:
-
-- Small C (0.01): too constrained -> close to underfitting (high bias)
-  -> slightly lower score
-- C=0.1: best balance -> highest F1
-- Large C (10-100): too free -> starts memorizing training data
-  (high variance) -> score drops again
-
-Bottom line: there's an optimal middle point, found experimentally
-through hyperparameter search -- not by always increasing or
-decreasing C. Also, the default C=1 was not the best value: tuning
-improved validation F1 from 0.8915 to 0.9002.
-
-The validation F1 (0.9002) and test F1 (0.9051) are very close, which
-means the chosen C was not a lucky fit to the validation set -- the
-model generalizes well to unseen data.
-"""
-
-# ---------------- 4. K-Fold Cross-Validation ----------------
-"""
-K-Fold Cross-Validation:
-
-k is the number of parts we divide the training data into.
-
-For example, if k = 5:
-- We divide the data into 5 equal parts.
-- We train the model on 4 parts.
-- We test it on the fifth part.
-- We repeat this process 5 times, changing the test part each time.
-
-At the end, we calculate the average of the results from all the trials.
-
-The benefit of K-Fold:
-Instead of depending on one fixed validation split,
-we test the model on different parts of the data.
-This gives us a more stable and reliable evaluation of the model.
-
-We take the best hyperparameter found earlier (C = 0.1)
-and evaluate it using K-Fold Cross-Validation.
-
-We try different values of k, such as:
-k = 3, 5, 10
-
-This helps us see how the value of k affects the results
-and the training time.
-"""
+# ---------------- K-Fold Cross-Validation ----------------
+# Take the best hyperparameter found above and re-evaluate it with
+# K-Fold CV at a few values of k, to see how k affects stability and
+# training time. See NOTES.md for what K-Fold CV is and the results.
 
 from sklearn.model_selection import cross_val_score, StratifiedKFold
 from sklearn.metrics import make_scorer, f1_score
@@ -273,11 +176,9 @@ from sklearn.metrics import make_scorer, f1_score
 X_cv_raw = pd.concat([X_train, X_val])
 y_cv = pd.concat([y_train, y_val])
 
-"""
-Limitation: best_C was chosen on X_val, and X_val is now part of the
-cross-validation data. So the K-Fold scores may be slightly optimistic.
-The honest final estimate is still the test set result (F1 = 0.9051).
-"""
+# Limitation: best_C was chosen on X_val, which is now part of the CV
+# data, so these K-Fold scores may be slightly optimistic. The test-set
+# result above (F1 = 0.9051) remains the honest final estimate.
 
 X_cv_vectors = vectorize_dataset(X_cv_raw.tolist(), vocab_index)
 
@@ -299,62 +200,3 @@ for k in k_values:
     )
     print(f"k = {k:<3} -> F1 scores per fold: {np.round(scores, 4)}")
     print(f"        mean F1 = {scores.mean():.4f}, std = {scores.std():.4f}")
-
-"""
-Observations:
-
-- The best value of C is 0.1 because it gives the highest validation
-  F1-score (0.9002).
-
-- When C increases above 0.1, the validation F1-score decreases.
-  For example, it drops from 0.9002 at C=0.1 to 0.8800 at C=100.
-
-- The final model with C=0.1 achieves an F1-score of 0.9051
-  on the test set, which is close to the validation F1-score.
-
-- For K-Fold Cross-Validation, the mean F1-score is:
-  k=3  -> 0.8972
-  k=5  -> 0.8999
-  k=10 -> 0.9024
-
-- The mean F1-score is slightly higher when k increases, because each
-  model trains on more data (k=3 → ~67% of the data, k=10 → 90%).
-
-- However, the standard deviation also increases:
-  k=3  -> 0.0021
-  k=5  -> 0.0024
-  k=10 -> 0.0034
-  because with a larger k each validation fold is smaller, and a small
-  fold's score is more affected by chance.
-
-- This shows that increasing k does not always make the results
-  more stable. It also increases the training time because the
-  model is trained k times.
-
-- Therefore, choosing k is a trade-off between evaluation results,
-  stability, and training time (k = 5 or 10 are common choices).
-"""
-"""
-Training samples: 30000
-Validation samples: 10000
-Testing samples: 10000
-
-C = 0.01 -> validation F1 = 0.8943
-C = 0.1  -> validation F1 = 0.9002
-C = 1    -> validation F1 = 0.8915
-C = 10   -> validation F1 = 0.8823
-C = 100  -> validation F1 = 0.8800
-
-Best C found on validation set: 0.1
-
-Accuracy : 0.9047
-Precision: 0.9014
-Recall   : 0.9088
-F1-score : 0.9051
-
-k = 3  -> mean F1 = 0.8972, std = 0.0021
-k = 5  -> mean F1 = 0.8999, std = 0.0024
-k = 10 -> mean F1 = 0.9024, std = 0.0034
-
-(Before the new preprocessing: best C = 0.1, test F1 = 0.8869)
-"""

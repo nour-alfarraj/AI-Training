@@ -1,0 +1,89 @@
+Training shape: (74682, 4)
+Validation shape: (1000, 4)
+
+Sentiment distribution:
+sentiment
+Negative      22542
+Positive      20832
+Neutral       18318
+Irrelevant    12990
+Name: count, dtype: int64
+
+TF-IDF training shape: (73824, 180682)
+Vocabulary size: 180682
+
+Baseline Accuracy: 0.982
+
+Baseline Classification Report:
+              precision    recall  f1-score   support
+
+    Negative       0.99      0.99      0.99       266
+    Positive       0.97      0.98      0.98       277
+     Neutral       0.98      0.98      0.98       285
+  Irrelevant       0.99      0.97      0.98       172
+
+    accuracy                           0.98      1000
+   macro avg       0.98      0.98      0.98      1000
+weighted avg       0.98      0.98      0.98      1000
+
+
+Best Logistic Regression parameters: {'C': 100}
+Best Logistic Regression CV F1-macro: 0.9253492519487795
+
+Best Logistic Regression Accuracy: 0.989
+Best Logistic Regression F1-macro: 0.9887524883365949
+
+Best Logistic Regression Classification Report:
+              precision    recall  f1-score   support
+
+    Negative       1.00      0.99      1.00       266
+    Positive       0.98      0.99      0.99       277
+     Neutral       0.99      0.99      0.99       285
+  Irrelevant       0.99      0.98      0.99       172
+
+    accuracy                           0.99      1000
+   macro avg       0.99      0.99      0.99      1000
+weighted avg       0.99      0.99      0.99      1000
+
+
+Best SVM parameters: {'C': 10}
+Best SVM CV F1-macro: 0.9362013317858536
+
+Best SVM Accuracy: 0.992
+Best SVM F1-macro: 0.9914095709628458
+
+Best SVM Classification Report:
+              precision    recall  f1-score   support
+
+    Negative       1.00      0.99      0.99       266
+    Positive       0.99      0.99      0.99       277
+     Neutral       1.00      0.99      0.99       285
+  Irrelevant       0.98      0.99      0.99       172
+
+    accuracy                           0.99      1000
+   macro avg       0.99      0.99      0.99      1000
+weighted avg       0.99      0.99      0.99      1000
+
+
+SVM Confusion Matrix:
+[[263   0   1   2]
+ [  0 275   0   2]
+ [  0   2 283   0]
+ [  0   1   0 171]]
+
+Model Comparison:
+Logistic Regression Accuracy: 0.989
+Logistic Regression F1-macro: 0.9887524883365949
+Linear SVM Accuracy: 0.992
+Linear SVM F1-macro: 0.9914095709628458
+
+Final Model: Linear SVM
+Reason: Better overall validation performance.
+
+Model Strengths and Weaknesses:
+Accuracy measures the overall percentage of correct predictions.
+Precision, Recall, and F1-score show the performance of the model for each sentiment class.
+The confusion matrix helps identify which classes are confused with each other.
+The class with the highest F1-score is handled more effectively, while lower F1-scores indicate classes that are more difficult for the model to classify.
+
+Model and vectorizer saved successfully.

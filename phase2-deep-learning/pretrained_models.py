@@ -1,14 +1,7 @@
-"""
-### 1. Pretraining vs. Transfer Learning vs. Fine-tuning
-
-**Pretraining:** Pretraining is the process of training a model on a large dataset using a general learning objective before using it for a specific task. For example, BERT learns language representations by predicting masked words in text.
-
-**Transfer Learning:** Transfer learning is the process of reusing knowledge learned by a model on one task or dataset to help solve another task. For example, a pretrained BERT model can be reused for sentiment analysis instead of being trained entirely from scratch.
-
-**Fine-tuning:** Fine-tuning is a type of transfer learning in which a pretrained model is trained further on a target dataset. The model's weights are updated to adapt its learned representations to the new task. For example, the last two layers of a pretrained BERT model can be fine-tuned for a classification task.
-
-The main difference is that pretraining teaches a model general representations, transfer learning reuses those representations for another task, and fine-tuning adapts the model's weights to the target task.
-"""
+# Trains a small BERT model from scratch on IMDB (randomly initialized
+# weights + a classification head) as a baseline for comparison against
+# fine-tuning a pretrained BERT. See NOTES.md for the pretraining vs.
+# transfer learning vs. fine-tuning theory.
 
 # 1.---------------- Imports ----------------
 

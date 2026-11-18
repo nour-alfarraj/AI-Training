@@ -704,13 +704,3 @@ torch.save(
 
 print("\nFinal model saved successfully.")
 print("Results saved to activation_results.csv and optimizer_results.csv")
-
-"""
-Results Summary
-
-- Activation Functions: Tested LeakyReLU, PReLU, SELU, GELU, Softplus, and Swish. Softplus achieved the highest validation accuracy (**90.28%**).
-- Optimizers: Tested SGD, SGD with Momentum, SGD with Nesterov, Adam, RMSProp, and AMSGrad. RMSProp achieved the highest validation accuracy (**90.64%**).
-- Final Model: Combined Softplus and RMSProp.
-- Test Results: Test Accuracy = 90.40%, Test Loss = 0.2462.
-- Conclusion: Softplus and RMSProp performed best in the experiments under the tested settings.
-"""

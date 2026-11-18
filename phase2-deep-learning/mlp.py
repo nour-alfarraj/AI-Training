@@ -1,19 +1,6 @@
-"""
-Multilayer Perceptron (MLP) for IMDB Sentiment Classification.
-
-1. Why do we need a specific weight initialization method for an activation function?
-Different activation functions behave differently. Suitable weight initialization
-helps keep activations and gradients stable during training and reduces the risk
-of vanishing or exploding gradients.
-He initialization is suitable for ReLU, while Xavier initialization is commonly
-used with Tanh and can also be used for a linear output layer.
-
-2. Why do we normalize data in a specific way for an activation function?
-Normalization helps control feature scales and can make training more stable.
-ReLU does not require one specific normalization method.
-TfidfVectorizer applies L2 normalization by default, scaling each non-zero
-review vector to have an L2 norm of 1.
-"""
+# Multilayer Perceptron (MLP) for IMDB Sentiment Classification.
+# See NOTES.md for why weight init/normalization are matched to the
+# activation function (He init for ReLU, Xavier for the linear output).
 
 # 1.---------------- Import Libraries ----------------
 
@@ -418,25 +405,3 @@ print(
         all_predictions
     )
 )
-
-"""
-Mini-Batch Training and Early Stopping — Results Comparison
-| Metric                  | Before          | After |
-
-| Training method         | Full-batch      | Mini-batch (batch size = 100) |
-| Epochs completed        | 20              | 4 |
-| Training time           | 176.50 seconds  | 34.22 seconds |
-| Test Accuracy           | 88.34%          | 90.16% |
-
-
-Observations:
-- Mini-batch training processes 100 samples at a time and updates the model's weights after each batch.
-- Training became faster, taking 34.22 seconds instead of 176.50 seconds.
-- Early Stopping monitored the validation loss and stopped training when it failed to improve for 3 consecutive epochs.
-- The best model was saved from Epoch 1 and restored after training.
-- Test Accuracy improved from 88.34% to 90.16% in this experiment.
-- Mini-batch training does not eliminate the memory problem because the entire dense TF-IDF training matrix is still stored in memory.
-Conclusion: Mini-batch training and Early Stopping reduced training time and improved test accuracy in this experiment. However, mini-batching alone does not solve the memory issue caused by converting sparse TF-IDF data into a dense matrix.
-
-Note: The comparison changes both the training method and the use of Early Stopping, so the improvement cannot be attributed to either change alone.
-"""

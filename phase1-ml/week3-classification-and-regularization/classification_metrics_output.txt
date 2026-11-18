@@ -1,0 +1,21 @@
+
+---- Metrics (baseline, full training set) ----
+Accuracy : 0.892
+Precision (positive=1): 0.8887346291154303
+Recall    (positive=1): 0.8962
+F1-score  (positive=1): 0.8924517028480383
+Precision (negative=0): 0.8953206938281565
+Recall    (negative=0): 0.8878
+F1-score  (negative=0): 0.891544486844748
+
+Original training size: 40000
+Reduced training size: 30000 (class 0 cut in half)
+
+---- Metrics (class 0 cut in half) ----
+Accuracy : 0.8822
+Precision (positive=1): 0.844572664983772
+Recall    (positive=1): 0.9368
+F1-score  (positive=1): 0.8882988810923572
+Precision (negative=0): 0.9290525370453525
+Recall    (negative=0): 0.8276
+F1-score  (negative=0): 0.8753966574994712

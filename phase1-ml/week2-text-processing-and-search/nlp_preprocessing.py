@@ -56,20 +56,7 @@ data['clean_review'] = data['review'].apply(preprocess) #Create a new column cal
 print(data['clean_review'].head())
 
 
-r"""
-\d  → digit
-\s  → space
-\w  → word
-\S  → not space
-+   → one or more
-*   → zero or more
-|   → OR
-[]  → group
-^   → NOT
-"""
-
-#//////////////////////////////////////////////////////////////////////////////
-# TOKENIZATION COMPARISON
+# ---------------- Tokenization comparison ----------------
 
 # Take the original review, NOT the processed review
 raw = data['review'][0]
@@ -104,95 +91,4 @@ print("Number of tokens:")
 print("My tokenizer:", len(my_tokens))
 print("NLTK:", len(nltk_tokens))
 print("spaCy:", len(spacy_tokens))
-
-"""
-Tokenizer comparison:
-
-(( My tokenizer: 307 tokens ))
-
-"you'll"  → one token
-"hooked." → one token
-
-
-(( NLTK: 380 tokens ))
-(( spaCy: 359 tokens ))
-
-"you'll"  → "you" + "'ll"
-"hooked." → "hooked" + "."
-
-The token counts are different because each tokenizer
-uses different rules to decide what a token is.
-"""
-"""
-Tokenization:
-Splitting text into smaller pieces called tokens.
-
-Example:
-"this is a good movie" -- ["this", "is", "a", "good", "movie"]
-
-Tokenization is important because NLP models process
-text as tokens.
-
-
-///////////////////////////
-Types of Tokenization:
-
-1. Word-level:
-
-"playing football" -- ["playing", "football"]
-Uses complete words.
-
-2. Subword-level:
-
-"unhappiness"
-→ ["un", "happi", "ness"]
-Breaks words into smaller pieces.
-
-3. Character-level:
-
-"cat" -- ["c", "a", "t"]
-
-Breaks words into individual characters.
-
-
-///////////////////////////
-BPE (Byte Pair Encoding
-
-Learns common pieces that appear frequently
-and combines them into tokens.
-
-BPE → frequent/common pieces
-
-
-WordPiece
-
-Breaks words into common subword pieces.
-Used by BERT.
-
-WordPiece → subwords → BERT
-
-
-SentencePiece
-
-Works directly with raw text.
-It does not need split() first.
-It uses a trained model to decide how to
-divide the text into tokens.
-
-SentencePiece → raw text → decides how to split
-
-
-///////////////////////////
-When to use:
-
-BPE:
-Useful for general NLP tasks and modern language models.
-
-WordPiece:
-Useful when working with models such as BERT.
-
-SentencePiece:
-Useful when working with raw text and languages
-where spaces do not clearly separate words.
-"""
 

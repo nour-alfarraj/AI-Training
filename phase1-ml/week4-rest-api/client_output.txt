@@ -1,0 +1,9 @@
+Parallel:   5 | Successful: 1000/1000 | Total time: 1.6570 sec
+Parallel:  10 | Successful: 1000/1000 | Total time: 1.5187 sec
+Parallel:  20 | Successful: 1000/1000 | Total time: 1.6102 sec
+Parallel:  40 | Successful: 1000/1000 | Total time: 1.6381 sec
+Parallel:  60 | Successful: 1000/1000 | Total time: 1.7201 sec
+Parallel:  80 | Successful: 1000/1000 | Total time: 1.9235 sec
+Parallel: 100 | Successful: 1000/1000 | Total time: 1.8611 sec
+
+Saved results to benchmark_results.json

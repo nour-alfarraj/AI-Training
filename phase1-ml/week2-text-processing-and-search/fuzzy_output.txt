@@ -1,0 +1,12 @@
+[nltk_data] Downloading package stopwords to
+[nltk_data]     C:\Users\User\AppData\Roaming\nltk_data...
+[nltk_data]   Package stopwords is already up-to-date!
+2
+1
+3
+None
+['mo', 'ov', 'vi', 'ie']
+0.19999999999999996
+0.8571428571428572
+1.0
+None

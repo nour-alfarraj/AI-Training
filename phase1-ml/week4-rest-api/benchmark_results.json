@@ -1,0 +1,44 @@
+[
+  {
+    "parallel_requests": 5,
+    "total_requests": 1000,
+    "successful_requests": 1000,
+    "total_time": 1.6569738388061523
+  },
+  {
+    "parallel_requests": 10,
+    "total_requests": 1000,
+    "successful_requests": 1000,
+    "total_time": 1.5186500549316406
+  },
+  {
+    "parallel_requests": 20,
+    "total_requests": 1000,
+    "successful_requests": 1000,
+    "total_time": 1.6102440357208252
+  },
+  {
+    "parallel_requests": 40,
+    "total_requests": 1000,
+    "successful_requests": 1000,
+    "total_time": 1.6380748748779297
+  },
+  {
+    "parallel_requests": 60,
+    "total_requests": 1000,
+    "successful_requests": 1000,
+    "total_time": 1.7200522422790527
+  },
+  {
+    "parallel_requests": 80,
+    "total_requests": 1000,
+    "successful_requests": 1000,
+    "total_time": 1.9235217571258545
+  },
+  {
+    "parallel_requests": 100,
+    "total_requests": 1000,
+    "successful_requests": 1000,
+    "total_time": 1.8611042499542236
+  }
+]
