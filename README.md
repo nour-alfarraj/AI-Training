@@ -59,6 +59,8 @@ Every number below is from actually re-running the script (not copied from a pla
 | Optimizer comparison (IMDB, TF-IDF MLP) | AMSGrad best in this run (89.84% val, edging out RMSProp at 89.32%); final model (Softplus + AMSGrad) scored **89.60% test accuracy** |
 | MNIST model selection (100-epoch full run) | **97.88% test accuracy**; clear overfitting visible after ~epoch 60 (train accuracy hits 100%, validation plateaus) |
 | MNIST learning-rate search — manual grid vs. Optuna | Manual grid picked LR=0.001 (97.64% test); Optuna independently converged on a nearby LR≈0.0037 (97.52% test) — both close to the full run |
+| IMDB (TF-IDF MLP) model selection, 100-epoch run | 90.0% test accuracy |
+| IMDB learning-rate search — manual grid vs. Optuna | Manual grid picked LR=0.0001 (90.08% test); Optuna converged on a nearby LR≈0.00015 (90.06% test) — same conclusion as MNIST: both search methods agree closely with each other and with the full run |
 | LSTM sentiment classifier (IMDB, quick-test: 1 epoch instead of the full 10) | 75.96% test accuracy, 41 min for that single epoch on CPU — confirms the full 10-epoch run isn't practical without a GPU |
 | Self-attention / Transformer, BERT fine-tuning | Not independently re-run here — at ~40+ min/epoch on this CPU, the full experiments (3 models × several epochs, or BERT fine-tuning) would take hours; see the code's own inline results summary and `NOTES.md` for the author's originally-recorded numbers |
 

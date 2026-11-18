@@ -1,0 +1,89 @@
+Using device: cpu
+Total samples: 50000
+Training samples: 40000
+Validation samples: 5000
+Testing samples: 5000
+
+Testing Learning Rate: 0.0001
+Epoch 1/10 | Train Loss: 0.5577 | Train Accuracy: 0.7929 | Val Loss: 0.3843 | Val Accuracy: 0.8724
+Epoch 2/10 | Train Loss: 0.2865 | Train Accuracy: 0.9002 | Val Loss: 0.2708 | Val Accuracy: 0.8918
+Epoch 3/10 | Train Loss: 0.2117 | Train Accuracy: 0.9217 | Val Loss: 0.2531 | Val Accuracy: 0.8966
+Epoch 4/10 | Train Loss: 0.1812 | Train Accuracy: 0.9335 | Val Loss: 0.2507 | Val Accuracy: 0.8974
+Epoch 5/10 | Train Loss: 0.1617 | Train Accuracy: 0.9418 | Val Loss: 0.2566 | Val Accuracy: 0.8978
+Epoch 6/10 | Train Loss: 0.1461 | Train Accuracy: 0.9491 | Val Loss: 0.2669 | Val Accuracy: 0.8928
+Epoch 7/10 | Train Loss: 0.1327 | Train Accuracy: 0.9563 | Val Loss: 0.2794 | Val Accuracy: 0.8926
+Epoch 8/10 | Train Loss: 0.1208 | Train Accuracy: 0.9611 | Val Loss: 0.2921 | Val Accuracy: 0.8878
+Epoch 9/10 | Train Loss: 0.1094 | Train Accuracy: 0.9659 | Val Loss: 0.3077 | Val Accuracy: 0.8856
+Epoch 10/10 | Train Loss: 0.0989 | Train Accuracy: 0.9705 | Val Loss: 0.3259 | Val Accuracy: 0.8840
+Best result for LR=0.0001: Validation Accuracy=0.8978, Epoch=5
+
+Testing Learning Rate: 0.001
+Epoch 1/10 | Train Loss: 0.3114 | Train Accuracy: 0.8706 | Val Loss: 0.2605 | Val Accuracy: 0.8974
+Epoch 2/10 | Train Loss: 0.1873 | Train Accuracy: 0.9280 | Val Loss: 0.2755 | Val Accuracy: 0.8898
+Epoch 3/10 | Train Loss: 0.1470 | Train Accuracy: 0.9443 | Val Loss: 0.3094 | Val Accuracy: 0.8810
+Epoch 4/10 | Train Loss: 0.0957 | Train Accuracy: 0.9665 | Val Loss: 0.3474 | Val Accuracy: 0.8814
+Epoch 5/10 | Train Loss: 0.0389 | Train Accuracy: 0.9885 | Val Loss: 0.5120 | Val Accuracy: 0.8724
+Epoch 6/10 | Train Loss: 0.0104 | Train Accuracy: 0.9973 | Val Loss: 0.5709 | Val Accuracy: 0.8756
+Epoch 7/10 | Train Loss: 0.0028 | Train Accuracy: 0.9992 | Val Loss: 0.7217 | Val Accuracy: 0.8752
+Epoch 8/10 | Train Loss: 0.0011 | Train Accuracy: 0.9996 | Val Loss: 0.8043 | Val Accuracy: 0.8742
+Epoch 9/10 | Train Loss: 0.0006 | Train Accuracy: 1.0000 | Val Loss: 0.8654 | Val Accuracy: 0.8724
+Epoch 10/10 | Train Loss: 0.0003 | Train Accuracy: 1.0000 | Val Loss: 0.9260 | Val Accuracy: 0.8738
+Best result for LR=0.001: Validation Accuracy=0.8974, Epoch=1
+
+Testing Learning Rate: 0.01
+Epoch 1/10 | Train Loss: 0.2982 | Train Accuracy: 0.8743 | Val Loss: 0.2636 | Val Accuracy: 0.8942
+Epoch 2/10 | Train Loss: 0.1658 | Train Accuracy: 0.9343 | Val Loss: 0.3116 | Val Accuracy: 0.8808
+Epoch 3/10 | Train Loss: 0.0769 | Train Accuracy: 0.9708 | Val Loss: 0.4308 | Val Accuracy: 0.8814
+Epoch 4/10 | Train Loss: 0.0248 | Train Accuracy: 0.9909 | Val Loss: 0.6166 | Val Accuracy: 0.8816
+Epoch 5/10 | Train Loss: 0.0138 | Train Accuracy: 0.9950 | Val Loss: 0.8360 | Val Accuracy: 0.8830
+Epoch 6/10 | Train Loss: 0.0128 | Train Accuracy: 0.9957 | Val Loss: 0.7827 | Val Accuracy: 0.8802
+Epoch 7/10 | Train Loss: 0.0077 | Train Accuracy: 0.9974 | Val Loss: 0.8845 | Val Accuracy: 0.8788
+Epoch 8/10 | Train Loss: 0.0094 | Train Accuracy: 0.9968 | Val Loss: 0.7864 | Val Accuracy: 0.8752
+Epoch 9/10 | Train Loss: 0.0041 | Train Accuracy: 0.9988 | Val Loss: 1.0335 | Val Accuracy: 0.8764
+Epoch 10/10 | Train Loss: 0.0055 | Train Accuracy: 0.9981 | Val Loss: 1.0205 | Val Accuracy: 0.8772
+Best result for LR=0.01: Validation Accuracy=0.8942, Epoch=1
+
+Testing Learning Rate: 0.1
+Epoch 1/10 | Train Loss: 0.3331 | Train Accuracy: 0.8657 | Val Loss: 0.3295 | Val Accuracy: 0.8798
+Epoch 2/10 | Train Loss: 0.2061 | Train Accuracy: 0.9227 | Val Loss: 0.3160 | Val Accuracy: 0.8808
+Epoch 3/10 | Train Loss: 0.1501 | Train Accuracy: 0.9432 | Val Loss: 0.3727 | Val Accuracy: 0.8766
+Epoch 4/10 | Train Loss: 0.1175 | Train Accuracy: 0.9608 | Val Loss: 0.4071 | Val Accuracy: 0.8738
+Epoch 5/10 | Train Loss: 0.0750 | Train Accuracy: 0.9726 | Val Loss: 0.4713 | Val Accuracy: 0.8674
+Epoch 6/10 | Train Loss: 0.0657 | Train Accuracy: 0.9777 | Val Loss: 0.4577 | Val Accuracy: 0.8548
+Epoch 7/10 | Train Loss: 0.0923 | Train Accuracy: 0.9775 | Val Loss: 0.6895 | Val Accuracy: 0.8716
+Epoch 8/10 | Train Loss: 0.0486 | Train Accuracy: 0.9819 | Val Loss: 0.6097 | Val Accuracy: 0.8694
+Epoch 9/10 | Train Loss: 0.0430 | Train Accuracy: 0.9856 | Val Loss: 0.5925 | Val Accuracy: 0.8630
+Epoch 10/10 | Train Loss: 0.0338 | Train Accuracy: 0.9890 | Val Loss: 0.5532 | Val Accuracy: 0.8698
+Best result for LR=0.1: Validation Accuracy=0.8808, Epoch=2
+
+Testing Learning Rate: 1.0
+Epoch 1/10 | Train Loss: 16.6173 | Train Accuracy: 0.6196 | Val Loss: 0.6009 | Val Accuracy: 0.7274
+Epoch 2/10 | Train Loss: 1.8406 | Train Accuracy: 0.5287 | Val Loss: 0.6948 | Val Accuracy: 0.5000
+Epoch 3/10 | Train Loss: 2.0119 | Train Accuracy: 0.5003 | Val Loss: 0.6949 | Val Accuracy: 0.5000
+Epoch 4/10 | Train Loss: 2.5187 | Train Accuracy: 0.5016 | Val Loss: 0.6962 | Val Accuracy: 0.5002
+Epoch 5/10 | Train Loss: 0.7008 | Train Accuracy: 0.4994 | Val Loss: 0.6939 | Val Accuracy: 0.5002
+Epoch 6/10 | Train Loss: 0.6999 | Train Accuracy: 0.4979 | Val Loss: 0.6945 | Val Accuracy: 0.5000
+Epoch 7/10 | Train Loss: 0.7049 | Train Accuracy: 0.5022 | Val Loss: 0.6931 | Val Accuracy: 0.5000
+Epoch 8/10 | Train Loss: 0.7025 | Train Accuracy: 0.4976 | Val Loss: 0.6984 | Val Accuracy: 0.5000
+Epoch 9/10 | Train Loss: 0.7012 | Train Accuracy: 0.5014 | Val Loss: 0.6962 | Val Accuracy: 0.5000
+Epoch 10/10 | Train Loss: 0.7002 | Train Accuracy: 0.4978 | Val Loss: 0.7104 | Val Accuracy: 0.5000
+Best result for LR=1.0: Validation Accuracy=0.7274, Epoch=1
+
+===== Manual Search Results =====
+LR: 0.0001  | Best Epoch: 5   | Validation Accuracy: 0.8978 | Validation Loss: 0.2566
+LR: 0.001   | Best Epoch: 1   | Validation Accuracy: 0.8974 | Validation Loss: 0.2605
+LR: 0.01    | Best Epoch: 1   | Validation Accuracy: 0.8942 | Validation Loss: 0.2636
+LR: 0.1     | Best Epoch: 2   | Validation Accuracy: 0.8808 | Validation Loss: 0.3160
+LR: 1.0     | Best Epoch: 1   | Validation Accuracy: 0.7274 | Validation Loss: 0.6009
+
+Best Learning Rate: 0.0001
+Best Validation Accuracy: 0.8978
+Best Epoch: 5
+
+===== Final Test Results =====
+Test Loss: 0.2443
+Test Accuracy: 0.9008
+
+Best model saved to imdb_manual_tuning_best.pth
+TF-IDF vectorizer saved successfully.
+Total Search Time: 763.41 seconds

@@ -1,0 +1,133 @@
+Using device: cpu
+Total samples: 50000
+Training samples: 40000
+Validation samples: 5000
+Testing samples: 5000
+Training feature shape: (40000, 10000)
+Validation feature shape: (5000, 10000)
+Testing feature shape: (5000, 10000)
+Epoch 1/100 | Train Loss: 0.3114 | Train Accuracy: 0.8706 | Val Loss: 0.2605 | Val Accuracy: 0.8974
+Epoch 2/100 | Train Loss: 0.1873 | Train Accuracy: 0.9280 | Val Loss: 0.2755 | Val Accuracy: 0.8898
+Epoch 3/100 | Train Loss: 0.1470 | Train Accuracy: 0.9443 | Val Loss: 0.3094 | Val Accuracy: 0.8810
+Epoch 4/100 | Train Loss: 0.0957 | Train Accuracy: 0.9665 | Val Loss: 0.3474 | Val Accuracy: 0.8814
+Epoch 5/100 | Train Loss: 0.0389 | Train Accuracy: 0.9885 | Val Loss: 0.5120 | Val Accuracy: 0.8724
+Epoch 6/100 | Train Loss: 0.0104 | Train Accuracy: 0.9973 | Val Loss: 0.5709 | Val Accuracy: 0.8756
+Epoch 7/100 | Train Loss: 0.0028 | Train Accuracy: 0.9992 | Val Loss: 0.7217 | Val Accuracy: 0.8752
+Epoch 8/100 | Train Loss: 0.0011 | Train Accuracy: 0.9996 | Val Loss: 0.8043 | Val Accuracy: 0.8742
+Epoch 9/100 | Train Loss: 0.0006 | Train Accuracy: 1.0000 | Val Loss: 0.8654 | Val Accuracy: 0.8724
+Epoch 10/100 | Train Loss: 0.0003 | Train Accuracy: 1.0000 | Val Loss: 0.9260 | Val Accuracy: 0.8738
+Epoch 11/100 | Train Loss: 0.0002 | Train Accuracy: 1.0000 | Val Loss: 0.9679 | Val Accuracy: 0.8740
+Epoch 12/100 | Train Loss: 0.0001 | Train Accuracy: 1.0000 | Val Loss: 1.0087 | Val Accuracy: 0.8732
+Epoch 13/100 | Train Loss: 0.0001 | Train Accuracy: 1.0000 | Val Loss: 1.0410 | Val Accuracy: 0.8728
+Epoch 14/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.0744 | Val Accuracy: 0.8728
+Epoch 15/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.1012 | Val Accuracy: 0.8730
+Epoch 16/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.1303 | Val Accuracy: 0.8726
+Epoch 17/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.1628 | Val Accuracy: 0.8718
+Epoch 18/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.1922 | Val Accuracy: 0.8720
+Epoch 19/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.2192 | Val Accuracy: 0.8718
+Epoch 20/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.2457 | Val Accuracy: 0.8716
+Epoch 21/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.2706 | Val Accuracy: 0.8718
+Epoch 22/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.2958 | Val Accuracy: 0.8716
+Epoch 23/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.3174 | Val Accuracy: 0.8710
+Epoch 24/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.3416 | Val Accuracy: 0.8708
+Epoch 25/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.3653 | Val Accuracy: 0.8712
+Epoch 26/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.3866 | Val Accuracy: 0.8716
+Epoch 27/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.4100 | Val Accuracy: 0.8714
+Epoch 28/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.4324 | Val Accuracy: 0.8712
+Epoch 29/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.4546 | Val Accuracy: 0.8712
+Epoch 30/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.4763 | Val Accuracy: 0.8710
+Epoch 31/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.4976 | Val Accuracy: 0.8712
+Epoch 32/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.5202 | Val Accuracy: 0.8710
+Epoch 33/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.5412 | Val Accuracy: 0.8710
+Epoch 34/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.5647 | Val Accuracy: 0.8708
+Epoch 35/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.5877 | Val Accuracy: 0.8704
+Epoch 36/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.6111 | Val Accuracy: 0.8700
+Epoch 37/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.6350 | Val Accuracy: 0.8698
+Epoch 38/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.6562 | Val Accuracy: 0.8700
+Epoch 39/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.6774 | Val Accuracy: 0.8696
+Epoch 40/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.6981 | Val Accuracy: 0.8696
+Epoch 41/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.7176 | Val Accuracy: 0.8694
+Epoch 42/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.7369 | Val Accuracy: 0.8694
+Epoch 43/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.7562 | Val Accuracy: 0.8696
+Epoch 44/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.7750 | Val Accuracy: 0.8696
+Epoch 45/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.7923 | Val Accuracy: 0.8698
+Epoch 46/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.8095 | Val Accuracy: 0.8696
+Epoch 47/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.8260 | Val Accuracy: 0.8694
+Epoch 48/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.8411 | Val Accuracy: 0.8698
+Epoch 49/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.8564 | Val Accuracy: 0.8690
+Epoch 50/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.8711 | Val Accuracy: 0.8694
+Epoch 51/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.8840 | Val Accuracy: 0.8688
+Epoch 52/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.8982 | Val Accuracy: 0.8690
+Epoch 53/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.9113 | Val Accuracy: 0.8690
+Epoch 54/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.9238 | Val Accuracy: 0.8684
+Epoch 55/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.9355 | Val Accuracy: 0.8684
+Epoch 56/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.9464 | Val Accuracy: 0.8684
+Epoch 57/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.9592 | Val Accuracy: 0.8684
+Epoch 58/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.9690 | Val Accuracy: 0.8682
+Epoch 59/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.9792 | Val Accuracy: 0.8688
+Epoch 60/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.9893 | Val Accuracy: 0.8688
+Epoch 61/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 1.9980 | Val Accuracy: 0.8698
+Epoch 62/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.0091 | Val Accuracy: 0.8692
+Epoch 63/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.0181 | Val Accuracy: 0.8696
+Epoch 64/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.0269 | Val Accuracy: 0.8696
+Epoch 65/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.0350 | Val Accuracy: 0.8694
+Epoch 66/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.0408 | Val Accuracy: 0.8698
+Epoch 67/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.0515 | Val Accuracy: 0.8702
+Epoch 68/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.0607 | Val Accuracy: 0.8702
+Epoch 69/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.0659 | Val Accuracy: 0.8708
+Epoch 70/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.0726 | Val Accuracy: 0.8700
+Epoch 71/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.0783 | Val Accuracy: 0.8704
+Epoch 72/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.0851 | Val Accuracy: 0.8700
+Epoch 73/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.0913 | Val Accuracy: 0.8700
+Epoch 74/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.0984 | Val Accuracy: 0.8716
+Epoch 75/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1132 | Val Accuracy: 0.8716
+Epoch 76/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1139 | Val Accuracy: 0.8714
+Epoch 77/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1172 | Val Accuracy: 0.8710
+Epoch 78/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1177 | Val Accuracy: 0.8704
+Epoch 79/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1265 | Val Accuracy: 0.8708
+Epoch 80/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1306 | Val Accuracy: 0.8706
+Epoch 81/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1310 | Val Accuracy: 0.8702
+Epoch 82/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1447 | Val Accuracy: 0.8716
+Epoch 83/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1454 | Val Accuracy: 0.8708
+Epoch 84/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1502 | Val Accuracy: 0.8714
+Epoch 85/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1478 | Val Accuracy: 0.8704
+Epoch 86/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1558 | Val Accuracy: 0.8702
+Epoch 87/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1577 | Val Accuracy: 0.8704
+Epoch 88/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1677 | Val Accuracy: 0.8716
+Epoch 89/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1680 | Val Accuracy: 0.8714
+Epoch 90/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1732 | Val Accuracy: 0.8708
+Epoch 91/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1734 | Val Accuracy: 0.8714
+Epoch 92/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1829 | Val Accuracy: 0.8716
+Epoch 93/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1870 | Val Accuracy: 0.8712
+Epoch 94/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1940 | Val Accuracy: 0.8714
+Epoch 95/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1876 | Val Accuracy: 0.8708
+Epoch 96/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1896 | Val Accuracy: 0.8714
+Epoch 97/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1921 | Val Accuracy: 0.8716
+Epoch 98/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1874 | Val Accuracy: 0.8706
+Epoch 99/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.1901 | Val Accuracy: 0.8706
+Epoch 100/100 | Train Loss: 0.0000 | Train Accuracy: 1.0000 | Val Loss: 2.2027 | Val Accuracy: 0.8708
+
+Model Selection Results
+Best Epoch: 1
+Best Validation Accuracy: 0.8974
+Validation Loss at Best Epoch: 0.2605
+Training Time: 2590.25 seconds
+
+Test Loss: 0.2508
+Test Accuracy: 0.8988
+
+Classification Report:
+              precision    recall  f1-score   support
+
+    Negative       0.91      0.88      0.90      2500
+    Positive       0.89      0.92      0.90      2500
+
+    accuracy                           0.90      5000
+   macro avg       0.90      0.90      0.90      5000
+weighted avg       0.90      0.90      0.90      5000
+
+Confusion Matrix:
+[[2203  297]
+ [ 209 2291]]
+
+Model and vectorizer saved successfully.

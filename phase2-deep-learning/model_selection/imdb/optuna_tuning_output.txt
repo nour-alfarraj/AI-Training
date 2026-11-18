@@ -1,0 +1,41 @@
+[I 2026-11-18 18:04:59,013] A new study created in memory with name: no-name-f92b63f7-59ac-4dd8-a750-2de63ffbd320
+[I 2026-11-18 18:07:21,645] Trial 0 finished with value: 0.896 and parameters: {'learning_rate': 0.0018553266977346774}. Best is trial 0 with value: 0.896.
+[I 2026-11-18 18:09:40,268] Trial 1 finished with value: 0.895 and parameters: {'learning_rate': 0.0018779744523531369}. Best is trial 0 with value: 0.896.
+[I 2026-11-18 18:12:32,498] Trial 2 finished with value: 0.8744 and parameters: {'learning_rate': 0.2801071625826333}. Best is trial 0 with value: 0.896.
+[I 2026-11-18 18:14:52,494] Trial 3 finished with value: 0.8968 and parameters: {'learning_rate': 0.0012924814832808089}. Best is trial 3 with value: 0.8968.
+[I 2026-11-18 18:17:12,887] Trial 4 finished with value: 0.8922 and parameters: {'learning_rate': 0.004203025478155686}. Best is trial 3 with value: 0.8968.
+[I 2026-11-18 18:19:29,474] Trial 5 finished with value: 0.895 and parameters: {'learning_rate': 0.00037219159309797336}. Best is trial 3 with value: 0.8968.
+[I 2026-11-18 18:21:47,579] Trial 6 finished with value: 0.8952 and parameters: {'learning_rate': 0.0022250557511768244}. Best is trial 3 with value: 0.8968.
+[I 2026-11-18 18:24:03,863] Trial 7 finished with value: 0.8968 and parameters: {'learning_rate': 0.0006376234010062369}. Best is trial 3 with value: 0.8968.
+[I 2026-11-18 18:26:21,061] Trial 8 finished with value: 0.898 and parameters: {'learning_rate': 0.00014993967935594677}. Best is trial 8 with value: 0.898.
+[I 2026-11-18 18:27:18,605] Trial 9 pruned. 
+Using device: cpu
+Total samples: 50000
+Training samples: 40000
+Validation samples: 5000
+Testing samples: 5000
+Number of Optuna trials: 10
+Epochs per trial: 10
+Trial 0 | Learning Rate: 0.001855 | Best Epoch: 1 | Validation Accuracy: 0.8960
+Trial 1 | Learning Rate: 0.001878 | Best Epoch: 1 | Validation Accuracy: 0.8950
+Trial 2 | Learning Rate: 0.280107 | Best Epoch: 1 | Validation Accuracy: 0.8744
+Trial 3 | Learning Rate: 0.001292 | Best Epoch: 1 | Validation Accuracy: 0.8968
+Trial 4 | Learning Rate: 0.004203 | Best Epoch: 1 | Validation Accuracy: 0.8922
+Trial 5 | Learning Rate: 0.000372 | Best Epoch: 2 | Validation Accuracy: 0.8950
+Trial 6 | Learning Rate: 0.002225 | Best Epoch: 1 | Validation Accuracy: 0.8952
+Trial 7 | Learning Rate: 0.000638 | Best Epoch: 1 | Validation Accuracy: 0.8968
+Trial 8 | Learning Rate: 0.000150 | Best Epoch: 3 | Validation Accuracy: 0.8980
+
+===== Optuna Results =====
+Best Learning Rate: 0.00014993967935594677
+Best Validation Accuracy: 0.898
+Best Epoch: 3
+Best Validation Loss: 0.2548
+Optimization Time: 1339.59 seconds
+
+===== Final Test Results =====
+Test Loss: 0.2418
+Test Accuracy: 0.9006
+
+Best model saved to imdb_optuna_best_model.pth
+TF-IDF vectorizer saved successfully.
