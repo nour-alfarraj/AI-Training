@@ -1,4 +1,4 @@
-# LLM / AI Agents Training
+# ML-NLP-Training
 
 Code from a self-directed personal development track covering classical ML, deep learning, and NLP fundamentals — building up from NumPy and text preprocessing to transformers, fine-tuning, and a deployed sentiment-analysis API.
 
