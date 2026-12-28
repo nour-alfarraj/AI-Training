@@ -116,4 +116,18 @@ Self-attention without positional encoding achieved the highest F1-score. Adding
 - **Transfer learning:** reusing knowledge a model learned on one task/dataset to help solve another (e.g. reusing a pretrained BERT for sentiment analysis instead of training from scratch).
 - **Fine-tuning:** a type of transfer learning where a pretrained model is trained further on a target dataset, updating its weights to adapt to the new task (e.g. fine-tuning just the last two layers of BERT for classification).
 
-In short: pretraining teaches general representations, transfer learning reuses them for a new task, and fine-tuning adapts the model's weights specifically to that task. This script trains a small BERT from scratch (random init + classification head) on IMDB as the baseline that a fine-tuned pretrained BERT gets compared against (see `bert_from_scratch_results.csv` / `bert_from_scratch_test_results.csv` for the actual run numbers).
+In this exercise I initialized a small BERT model with BertConfig and trained it on IMDB. Fine-tuning is covered here as a concept. The CSV files are generated locally when the script runs.
+
+## Original IMDB runs
+
+I recorded these results during training in `transformer_model_comparison.csv`. The LSTM here is part of the comparison in `transformer_model.py`. The separate one-epoch run in `rnn.py` has its own results.
+
+| Model | Accuracy | F1 |
+|---|---:|---:|
+| LSTM | 85.76% | 0.8536 |
+| Self-attention without positional encoding | 86.92% | 0.8715 |
+| Self-attention with positional encoding | 86.98% | 0.8662 |
+
+Positional encoding gave slightly higher accuracy in this run, while F1 was higher without it. The 0.06 percentage point accuracy difference is too small to draw a general conclusion from one run.
+
+In a separate experiment, the randomly initialized BERT classifier reached 50% test accuracy after three epochs (`bert_from_scratch_test_results.csv`). This baseline did not establish an advantage over the simpler models. The original CSV files are kept locally.

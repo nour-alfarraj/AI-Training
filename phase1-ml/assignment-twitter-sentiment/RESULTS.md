@@ -54,15 +54,13 @@ The API was tested using four example tweets. All requests returned **HTTP 200**
 
 ## 6. Additional Hashtag Experiment
 
-An additional experiment was performed to compare different ways of handling hashtags.
+I compared three ways of handling hashtags. The two runs gave slightly different macro-F1 scores, with the same ranking in both.
 
-| Hashtag Handling |   F1-macro |
-| ---------------- | ---------: |
-| Attached         |     0.9806 |
-| Separated        |     0.9806 |
-| **Removed**      | **0.9845** |
-
-Removing hashtags achieved the highest F1-macro score in this experiment.
+| Hashtag handling | Original training report | [Saved rerun](hashtag_experiment_output.txt) |
+|---|---:|---:|
+| Attached | 0.9806 | 0.9818 |
+| Separated | 0.9806 | 0.9818 |
+| Removed | 0.9845 | 0.9857 |
 
 ## 7. Conclusion
 
